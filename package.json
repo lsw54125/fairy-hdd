@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Fairy Ⅲ · H.D.D —— 信息 + 通话双模式本地智能助手（LLM / ASR / 音色克隆 TTS 全离线）",
   "author": "Fairy H.D.D",
-  "license": "SEE LICENSE IN ACKNOWLEDGEMENTS.md",
+  "license": "Apache-2.0",
   "main": "main.js",
   "scripts": {
     "engine": "node engine/server.mjs 7801",

@@ -9,7 +9,7 @@
 | **SkyWingDN/dsh-fairy-zzz** — https://github.com/SkyWingDN/dsh-fairy-zzz | 上述两者的整合优化版（视觉参考） | 见仓库 |
 
 > 「绝区零 / Zenless Zone Zero」「Fairy」相关名称与形象版权归 miHoYo / HoYoverse 所有。
-> 本项目仅作个人学习与非商业用途，不包含任何游戏原始素材。
+> 本项目不包含任何游戏原始素材；Apache-2.0 许可**不授予**上述名称、商标与角色形象的使用权。
 
 ## 推理引擎（复用 `E:\Game\Fairy`）
 

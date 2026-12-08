@@ -31,6 +31,7 @@
 - [功能](#功能)
 - [文档](#文档)
 - [已知限制](#已知限制)
+- [许可证](#许可证)
 
 ## 仓库结构
 
@@ -155,3 +156,15 @@ npm run icon        重新生成（Electron 渲染 → ffmpeg 缩放 → 打包 
 - 通话模式是**半双工打断**（阈值判定），外放大音量建议戴耳机；未接 WebRTC AEC
 - 6GB 显存下 LLM + TTS 常驻约 4.3GB，同时只建议开一个前端
 - 安装包未签名（无证书），Windows 可能提示「未知发布者」
+
+## 许可证
+
+代码以 **Apache License 2.0** 发布，全文见 [`LICENSE`](LICENSE)，版权声明见 [`NOTICE`](NOTICE)。
+
+| 范围 | 许可 |
+| --- | --- |
+| 本仓库代码与文档 | Apache-2.0 |
+| `desktop/persona/` 人设资产（来自 Fairy-DSH） | Apache-2.0（Chengzhibense，见 `desktop/persona/NOTICE-Fairy-DSH.txt`） |
+| 「Fairy」「绝区零 / Zenless Zone Zero」等名称与角色形象 | 归 miHoYo / HoYoverse，**不在**本许可范围 |
+
+仓库不包含游戏原始素材、模型权重、推理运行时与音色参考音频；详见 [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md)。
