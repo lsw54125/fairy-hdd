@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """测量模型音色切换耗时：冷加载 vs 缓存命中"""
-import glob
 import json
 import os
 import subprocess
 import time
+from pathlib import Path
 
-ROOT = r"E:\Game\Fairy"
+ROOT = Path(__file__).resolve().parents[2]  # 仓库根：scripts/engine/<file> → repo
 PY = os.path.join(ROOT, "runtime", "python311", "python.exe")
-SRV = os.path.join(ROOT, "app", "py", "tts_server.py")
+SRV = os.path.join(ROOT, "engine", "py", "tts_server.py")
 MV = os.path.join(ROOT, "models", "voices")
 
 voices = sorted(d for d in os.listdir(MV) if d.startswith("星铁-") and os.path.exists(os.path.join(MV, d, "s1.ckpt")))

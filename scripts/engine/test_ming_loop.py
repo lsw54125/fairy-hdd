@@ -4,10 +4,10 @@ import difflib
 import json
 import os
 import subprocess
-import sys
 import time
+from pathlib import Path
 
-ROOT = r"E:\Game\Fairy"
+ROOT = Path(__file__).resolve().parents[2]  # 仓库根：scripts/engine/<file> → repo
 PY = os.path.join(ROOT, "runtime", "ming-venv", "Scripts", "python.exe")
 TMP = os.path.join(ROOT, "logs", "tmp")
 
@@ -24,7 +24,7 @@ req = {
 }
 t0 = time.time()
 p = subprocess.run(
-    [PY, os.path.join(ROOT, "app", "py", "ming_server.py")],
+    [PY, os.path.join(ROOT, "engine", "py", "ming_server.py")],
     input=json.dumps(req, ensure_ascii=False) + "\n" + json.dumps({"cmd": "quit"}) + "\n",
     capture_output=True,
     text=True,
@@ -39,7 +39,7 @@ wav = os.path.join(TMP, "ming-loop.wav")
 wav16 = os.path.join(TMP, "ming-loop16k.wav")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ac", "1", "-ar", "16000", wav16], check=True)
 p2 = subprocess.run(
-    [PY, os.path.join(ROOT, "app", "py", "asr_server.py")],
+    [PY, os.path.join(ROOT, "engine", "py", "asr_server.py")],
     input=json.dumps({"id": 1, "wav": wav16.replace("\\", "/")}, ensure_ascii=False) + "\n",
     capture_output=True,
     text=True,

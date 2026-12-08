@@ -3,14 +3,16 @@
 import os
 import sys
 import traceback
+from pathlib import Path
 
-ENGINE = r"E:\Game\Fairy\engines\Ming-3.0-tts"
+ROOT = Path(__file__).resolve().parents[2]  # 仓库根：scripts/engine/<file> → repo
+ENGINE = str(ROOT / "engines" / "Ming-3.0-tts")
 sys.path.insert(0, ENGINE)
 os.chdir(ENGINE)
 
 from ming_tts import MingTTS
 
-tts = MingTTS(r"E:\Game\Fairy\models\tts\ming", device="cuda:0", text_normalization=False)
+tts = MingTTS(str(ROOT / "models" / "tts" / "ming"), device="cuda:0", text_normalization=False)
 
 orig = tts.model.tokenizer.encode
 calls = {"n": 0}
@@ -30,9 +32,9 @@ try:
     wav = tts.synthesize(
         task="TTS",
         text="你好，我是明。这是低配引擎的测试。",
-        prompt_wav_path=r"E:\Game\Fairy\voices\ref.wav",
+        prompt_wav_path=str(ROOT / "voices" / "ref.wav"),
         prompt_text="你好，我是你的本地助手。这段声音用来做参考音色，你可以随时换成自己的。",
-        output_path=r"E:\Game\Fairy\logs\tmp\ming-probe.wav",
+        output_path=str(ROOT / "logs" / "tmp" / "ming-probe.wav"),
     )
     print("OK shape:", tuple(wav.shape))
 except Exception as e:

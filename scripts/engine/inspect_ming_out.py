@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
 """按秒看 Ming 输出的 RMS，判断是超长静音还是内容重复"""
 import os
+from pathlib import Path
 
 import numpy as np
 import soundfile as sf
 
+ROOT = Path(__file__).resolve().parents[2]  # 仓库根：scripts/engine/<file> → repo
+
 for f in ["ming-sapi-ref+raw.wav", "ming-lingguang+raw.wav", "ming2.wav"]:
-    p = os.path.join(r"E:\Game\Fairy\logs\tmp", f)
+    p = os.path.join(ROOT, "logs", "tmp", f)
     if not os.path.exists(p):
         print(f, "missing")
         continue

@@ -2,8 +2,10 @@
 """用 GPT-SoVITS 自己的加载器探测社区 s2(VITS) 权重：版本 + 兼容性"""
 import os
 import sys
+from pathlib import Path
 
-ENGINE = r"E:\Game\Fairy\engines\GPT-SoVITS"
+ROOT = Path(__file__).resolve().parents[2]  # 仓库根：scripts/engine/<file> → repo
+ENGINE = str(ROOT / "engines" / "GPT-SoVITS")
 sys.path.insert(0, ENGINE)
 sys.path.insert(0, os.path.join(ENGINE, "GPT_SoVITS"))
 os.chdir(ENGINE)

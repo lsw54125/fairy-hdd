@@ -3,21 +3,23 @@
 import os
 import sys
 import time
+from pathlib import Path
 
-ENGINE = r"E:\Game\Fairy\engines\Ming-3.0-tts"
+ROOT = Path(__file__).resolve().parents[2]  # 仓库根：scripts/engine/<file> → repo
+ENGINE = str(ROOT / "engines" / "Ming-3.0-tts")
 sys.path.insert(0, ENGINE)
 os.chdir(ENGINE)
 
 from ming_tts import MingTTS
 
-tts = MingTTS(r"E:\Game\Fairy\models\tts\ming", device="cuda:0", text_normalization=False)
+tts = MingTTS(str(ROOT / "models" / "tts" / "ming"), device="cuda:0", text_normalization=False)
 TEXT = "你好，我是明。这是低配引擎的测试。"
-OUT = r"E:\Game\Fairy\logs\tmp"
+OUT = str(ROOT / "logs" / "tmp")
 
 cases = [
     ("lingguang+raw", "data/voice_presets/voice_audio/lingguang.wav", "诶，你今天有空吗？我们能不能聊聊这件事啊？", True, 24),
     ("lingguang+split", "data/voice_presets/voice_audio/lingguang.wav", "诶，你今天有空吗？我们能不能聊聊这件事啊？", False, 24),
-    ("sapi-ref+raw", r"E:\Game\Fairy\voices\ref.wav", "你好，我是你的本地助手。这段声音用来做参考音色，你可以随时换成自己的。", True, 24),
+    ("sapi-ref+raw", str(ROOT / "voices" / "ref.wav"), "你好，我是你的本地助手。这段声音用来做参考音色，你可以随时换成自己的。", True, 24),
     ("no-ref", None, None, True, 24),
 ]
 
