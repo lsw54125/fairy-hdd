@@ -1,7 +1,7 @@
 ﻿# FairyCall 启动器：先确保引擎服务在跑，再开界面
 $ErrorActionPreference = "Stop"
-$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$fairy = "E:\Game\Fairy"
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # repo root
+$fairy = $root   # the engine ships in this repo; historically this pointed at an external checkout
 $enginePort = 7801
 
 function Test-Engine {
@@ -12,7 +12,7 @@ function Test-Engine {
 }
 
 if (-not (Test-Engine)) {
-  Write-Host "启动引擎服务（E:\Game\Fairy\engine\server.mjs）…" -ForegroundColor Cyan
+  Write-Host "启动引擎服务（$fairy\engine\server.mjs）…" -ForegroundColor Cyan
   Start-Process -FilePath "node" -ArgumentList @("$fairy\engine\server.mjs", "$enginePort") `
     -WorkingDirectory $fairy -WindowStyle Hidden `
     -RedirectStandardOutput "$fairy\logs\engine-out.log" -RedirectStandardError "$fairy\logs\engine-err.log"

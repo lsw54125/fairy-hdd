@@ -8,7 +8,7 @@ param(
 )
 
 $root = Split-Path -Parent $PSScriptRoot
-$fairy = "E:\Game\Fairy"
+$fairy = Split-Path -Parent $root   # repo root (scripts/desktop -> scripts -> repo)
 $dst = Join-Path $fairy "voices\avatars"
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 

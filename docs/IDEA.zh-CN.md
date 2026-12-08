@@ -16,7 +16,7 @@
 
 ## 1. 打开项目
 
-`File → Open…` 选择 **`E:\Game\Fairy`**（项目根，含 `package.json`）。
+`File → Open…` 选择你 clone 下来的**项目根**（含 `package.json` 的目录，例如 `E:\Game\Fairy`）。
 
 ## 2. 装 Node.js 插件
 
@@ -27,15 +27,15 @@ Community 版需安装，且部分 Node 功能受限 —— 建议 Ultimate 或�
 
 | 项 | 值 |
 | --- | --- |
-| Node interpreter | `D:\software\nodejs\node.exe`（你机器上的位置） |
-| Package manager | `npm`（`D:\software\nodejs\npm.cmd`） |
+| Node 解释器 | `node.exe`（你机器上 Node 的安装位置，例如 `C:\Program Files\nodejs\node.exe`） |
+| 包管理器 | `npm`（同目录下的 `npm.cmd`） |
 
 ## 3. 首次安装依赖
 
 IDEA 右侧 **npm** 工具窗 → 双击 `install`，或终端执行：
 
 ```powershell
-cd E:\Game\Fairy
+cd <你的克隆目录>
 npm install
 ```
 
@@ -85,7 +85,7 @@ $cache = "$env:LOCALAPPDATA\electron-builder\Cache\winCodeSign"
 Get-ChildItem $cache -Filter *.7z | ForEach-Object {
   $dir = Join-Path $cache $_.BaseName
   if (-not (Test-Path $dir)) {
-    & "E:\Game\Fairy\node_modules\7zip-bin\win\x64\7za.exe" x -snl- -bd $_.FullName "-o$dir"
+    & ".\node_modules\7zip-bin\win\x64\7za.exe" x -snl- -bd $_.FullName "-o$dir"
   }
 }
 ```

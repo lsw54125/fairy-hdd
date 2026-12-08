@@ -13,7 +13,7 @@
 > The names and character designs associated with "Zenless Zone Zero" and "Fairy" are copyrighted by miHoYo / HoYoverse.
 > This project contains no original game assets; the Apache-2.0 licence **does not grant** any right to use those names, trademarks or character designs.
 
-## Inference engines (reusing `E:\Game\Fairy`)
+## Inference engines (the local stack this repo drives)
 
 | Project | Role in this project |
 | --- | --- |

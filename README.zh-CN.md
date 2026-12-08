@@ -76,7 +76,8 @@ Fairy/
 ## 快速开始
 
 ```powershell
-cd E:\Game\Fairy
+git clone https://github.com/lsw54125/fairy-hdd.git
+cd fairy-hdd           # 或者你 clone 到的目录
 npm install            # 首次（含 electron / electron-builder / node-llama-cpp）
 npm run check          # 资源自检
 npm run engine         # 终端 A：引擎服务（7801）
@@ -85,7 +86,7 @@ npm start              # 终端 B：界面
 
 打包后**不需要**单独跑 `npm run engine` —— 主进程会自动用 Electron 内置 Node 拉起引擎。
 
-> **仓库里只有代码与文档**（约 1.4MB）。`models/` `engines/` `runtime/` `voices/` 因体积与版权原因不入库：
+> **仓库里只有代码与文档**（约 1.5MB）。`models/` `engines/` `runtime/` `voices/` 因体积与版权原因不入库：
 > 模型用 `npm run setup` 拉取，音色按 `voices/<角色名>.wav` + `<角色名>.txt` 自己放回即可。
 
 ## 打包成 exe 安装包

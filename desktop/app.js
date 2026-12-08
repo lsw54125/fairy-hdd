@@ -1,5 +1,5 @@
 /* Fairy Ⅲ · H.D.D 双模式前端（信息 / 通话）
- * 推理全部走本机引擎服务：E:\Game\Fairy\engine-server.mjs（ws://127.0.0.1:7801/ws） */
+ * 推理全部走本机引擎服务：engine/server.mjs（ws://127.0.0.1:7801/ws） */
 const $ = (s) => document.querySelector(s);
 const logEl = $("#log");
 const inputEl = $("#input");
@@ -66,7 +66,7 @@ function connect() {
   };
   ws.onclose = () => {
     setStatus("engine", "断开");
-    hint("引擎断开，5 秒后重连…（先启动 E:\\Game\\Fairy\\engine-server.mjs）");
+    hint("引擎断开，5 秒后重连…（先跑 npm run engine）");
     setTimeout(connect, 5000);
   };
   ws.onerror = () => setStatus("engine", "错误");

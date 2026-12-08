@@ -2,7 +2,7 @@
 // Fairy 引擎服务：把本地 LLM / ASR / TTS / 音色库对外暴露成 WebSocket + HTTP
 // 供 FairyCall（信息 + 通话双模式）等前端复用同一套 17GB 推理栈，不重复占显存。
 //
-// 启动： node E:\Game\Fairy\engine-server.mjs [端口，默认 7801]
+// 启动： node engine/server.mjs [端口，默认 7801]
 // 协议（WS，JSON）：
 //   → {t:"hello"}
 //   ← {t:"ready", status, voices}

@@ -77,7 +77,8 @@ Fairy/
 ## Quick Start
 
 ```powershell
-cd E:\Game\Fairy
+git clone https://github.com/lsw54125/fairy-hdd.git
+cd fairy-hdd           # or wherever you cloned it
 npm install            # first run (electron / electron-builder / node-llama-cpp)
 npm run check          # resource self-check
 npm run engine         # terminal A: engine service (7801)
@@ -86,7 +87,7 @@ npm start              # terminal B: UI
 
 After packaging you do **not** need to run `npm run engine` separately — the main process automatically launches the engine with Electron's built-in Node.
 
-> **The repository contains code and docs only** (~1.4MB). `models/` `engines/` `runtime/` `voices/` are not committed because of size and copyright:
+> **The repository contains code and docs only** (~1.5MB). `models/` `engines/` `runtime/` `voices/` are not committed because of size and copyright:
 > fetch the models with `npm run setup`, and put the voices back yourself as `voices/<character name>.wav` + `<character name>.txt`.
 
 ## Packaging into an EXE Installer

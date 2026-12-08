@@ -24,6 +24,10 @@ logs/
 exports/
 *.log
 
+# ── Python 缓存 ────────────────────────────────────────────
+__pycache__/
+*.pyc
+
 # ── IDE / 系统 ──────────────────────────────────────────
 .idea/workspace.xml
 .idea/shelf/

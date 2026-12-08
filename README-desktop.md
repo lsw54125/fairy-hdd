@@ -2,6 +2,10 @@
 
 **English** · [中文](README-desktop.zh-CN.md)
 
+> **Historical document.** `FairyCall` was the author's earlier UI-only repository; `E:\Game\Fairy` below
+> is the local checkout of *this* repository (the engine). Both paths are the author's machine layout —
+> adapt them to wherever you cloned things.
+
 A dual-mode desktop assistant in the style of Zenless Zone Zero's "Fairy", with **all inference running on this machine** (LLM + dictation + voice-cloned speech).
 The UI follows the H.D.D terminal style (deep blue / scanlines / breathing eye-emblem glow), and the persona comes from `Chengzhibense/Fairy-DSH` (Apache-2.0, attributed).
 

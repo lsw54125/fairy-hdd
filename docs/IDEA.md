@@ -16,7 +16,8 @@
 
 ## 1. Open the project
 
-`File → Open…` and pick **`E:\Game\Fairy`** (the project root, which contains `package.json`).
+`File → Open…` and pick the **project root** you cloned (the folder containing `package.json`,
+for example `E:\Game\Fairy`).
 
 ## 2. Install the Node.js plugin
 
@@ -28,15 +29,15 @@ Once installed, go to `Settings → Languages & Frameworks → Node.js`:
 
 | Item | Value |
 | --- | --- |
-| Node interpreter | `D:\software\nodejs\node.exe` (the location on your machine) |
-| Package manager | `npm` (`D:\software\nodejs\npm.cmd`) |
+| Node interpreter | `node.exe` (wherever Node is installed on your machine, e.g. `C:\Program Files\nodejs\node.exe`) |
+| Package manager | `npm` (the matching `npm.cmd` next to it) |
 
 ## 3. First dependency install
 
 In IDEA, open the **npm** tool window on the right → double-click `install`, or run in a terminal:
 
 ```powershell
-cd E:\Game\Fairy
+cd <your clone>
 npm install
 ```
 
@@ -86,7 +87,7 @@ $cache = "$env:LOCALAPPDATA\electron-builder\Cache\winCodeSign"
 Get-ChildItem $cache -Filter *.7z | ForEach-Object {
   $dir = Join-Path $cache $_.BaseName
   if (-not (Test-Path $dir)) {
-    & "E:\Game\Fairy\node_modules\7zip-bin\win\x64\7za.exe" x -snl- -bd $_.FullName "-o$dir"
+    & ".\node_modules\7zip-bin\win\x64\7za.exe" x -snl- -bd $_.FullName "-o$dir"
   }
 }
 ```
