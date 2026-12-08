@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123255" />
+      <stop offset="0.5" stop-color="#08182b" />
+      <stop offset="1" stop-color="#04070d" />
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b3ecff" />
+      <stop offset="0.45" stop-color="#38bdf8" />
+      <stop offset="1" stop-color="#1d4ed8" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.6" />
+      <stop offset="0.6" stop-color="#38bdf8" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+  </defs>
+
+  <!-- 满版底板（圆角由打包脚本做 alpha 遮罩，避免白边） -->
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#bg)" />
+
+  <!-- 扫描线 -->
+  <g opacity="0.4">
+    <rect x="0" y="196" width="1024" height="7" fill="#7dd3fc" opacity="0.22" />
+    <rect x="0" y="352" width="1024" height="4" fill="#7dd3fc" opacity="0.14" />
+    <rect x="0" y="668" width="1024" height="4" fill="#7dd3fc" opacity="0.14" />
+    <rect x="0" y="824" width="1024" height="7" fill="#7dd3fc" opacity="0.2" />
+  </g>
+
+  <!-- 外发光 -->
+  <ellipse cx="512" cy="512" rx="340" ry="230" fill="url(#glow)" />
+
+  <!-- 眼形（放大到 ~76% 宽度，小尺寸也清晰） -->
+  <ellipse cx="512" cy="512" rx="352" ry="206" fill="none" stroke="url(#iris)" stroke-width="46" stroke-linecap="round" />
+
+  <!-- 虹膜 / 瞳孔 / 高光 -->
+  <circle cx="512" cy="512" r="158" fill="url(#iris)" />
+  <circle cx="512" cy="512" r="66" fill="#04101f" opacity="0.88" />
+  <circle cx="458" cy="458" r="54" fill="#eaf9ff" opacity="0.96" />
+  <circle cx="592" cy="588" r="22" fill="#eaf9ff" opacity="0.5" filter="url(#soft)" />
+</svg>

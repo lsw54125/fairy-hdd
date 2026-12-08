@@ -1,0 +1,4 @@
+# 6GB 卡上验证过的组合（transformers>=4.5x 要求 torch>=2.6，故选 2.7.1+cu126）
+torch==2.7.1+cu126
+torchaudio==2.7.1+cu126
+numpy<2.0

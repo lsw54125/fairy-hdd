@@ -1,0 +1,41 @@
+{
+  "name": "Fairy",
+  "persona": "你是 Fairy，一个完全运行在本机的离线智能助手。说话简短、自然、有温度，默认用中文；能听、能说、能记。不要声称自己联网（除非用户开启了联网工具）。",
+  "llm": {
+    "model": "models/llm/qwen2.5-3b-instruct-q4_k_m.gguf",
+    "qualityModel": "models/llm/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+    "gpuLayers": 99,
+    "contextSize": 6144,
+    "temperature": 0.7,
+    "maxTokens": 512
+  },
+  "asr": {
+    "modelDir": "models/asr/sensevoice",
+    "threads": 4
+  },
+  "tts": {
+    "engine": "gpt-sovits",
+    "engineDir": "engines/GPT-SoVITS",
+    "pretrainedDir": "models/tts/gpt-sovits",
+    "refAudio": "voices/ref.wav",
+    "promptText": "",
+    "promptLang": "zh",
+    "device": "cuda",
+    "fallback": "sapi",
+    "engineOptions": [
+      "gpt-sovits",
+      "ming(实验性，质量不达标)",
+      "sapi"
+    ]
+  },
+  "pair": {
+    "port": 7620,
+    "enabled": true
+  },
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "outDir": "exports"
+  }
+}

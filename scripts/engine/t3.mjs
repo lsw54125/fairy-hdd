@@ -1,0 +1,12 @@
+import { Llm } from "../../engine/lib/llm.mjs";
+const llm = new Llm();
+const t = async (n, f) => { const s=Date.now(); try { const r=await f(); console.log(`[OK  ] ${n} ${Date.now()-s}ms ${String(r).slice(0,60)}`); } catch(e){ console.log(`[FAIL] ${n} ${Date.now()-s}ms ${e.message}`); } };
+await t("ask#1", async () => (await llm.ask("��ס������ϲ������ɫ����ɫ��")).text);
+await t("ask#2(Ӧ�ǵ�)", async () => (await llm.ask("����ϲ��ʲô��ɫ��")).text);
+await t("reset", async () => (llm.reset(), "done"));
+await t("ask#3(reset��)", async () => (await llm.ask("����һ�Σ���ϲ��ʲô��ɫ��")).text);
+await t("switch->quality", async () => JSON.stringify(await llm.switchMode("quality")));
+await t("ask#4(7B)", async () => (await llm.ask("��һ�仰�������Լ���", {maxTokens:60})).text);
+await t("switch->fast", async () => JSON.stringify(await llm.switchMode("fast")));
+await t("ask#5(3B)", async () => (await llm.ask("��˵һ�仰��")).text);
+await llm.dispose(); process.exit(0);

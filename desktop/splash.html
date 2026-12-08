@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fairy Ⅲ</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+      body {
+        display: grid;
+        place-items: center;
+        font: 13px/1.6 "Microsoft YaHei", system-ui, sans-serif;
+        color: #dbeafe;
+        opacity: 1;
+        transition: opacity 0.34s ease;
+        -webkit-app-region: drag;
+      }
+      body.out { opacity: 0; }
+
+      .panel {
+        width: 100%;
+        height: 100%;
+        border-radius: 18px;
+        background: radial-gradient(120% 90% at 50% 10%, #0d2340 0%, #060d18 55%, #04070d 100%);
+        border: 1px solid #16304d;
+        box-shadow: 0 0 60px rgba(56, 189, 248, 0.18), inset 0 0 60px rgba(56, 189, 248, 0.06);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+      /* 扫描线 */
+      .panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(to bottom, rgba(125, 211, 252, 0.06) 0 1px, transparent 1px 3px);
+        pointer-events: none;
+      }
+      /* 扫过的高光 */
+      .panel::after {
+        content: "";
+        position: absolute;
+        left: -40%;
+        top: -60%;
+        width: 60%;
+        height: 220%;
+        background: linear-gradient(100deg, transparent, rgba(125, 211, 252, 0.16), transparent);
+        transform: rotate(12deg);
+        animation: sweep 2.1s ease-in-out infinite;
+      }
+      @keyframes sweep {
+        0% { left: -60%; }
+        100% { left: 120%; }
+      }
+
+      .eye-wrap {
+        position: relative;
+        width: 116px;
+        height: 116px;
+        display: grid;
+        place-items: center;
+      }
+      .ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        animation: pulse 1.8s ease-out infinite;
+      }
+      .ring:nth-child(2) { animation-delay: 0.6s; }
+      .ring:nth-child(3) { animation-delay: 1.2s; }
+      @keyframes pulse {
+        0% { transform: scale(0.62); opacity: 0.9; }
+        100% { transform: scale(1.18); opacity: 0; }
+      }
+      .eye { width: 74px; height: 74px; filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.8)); animation: breathe 2.4s ease-in-out infinite; }
+      @keyframes breathe {
+        50% { transform: scale(1.05); filter: drop-shadow(0 0 26px rgba(56, 189, 248, 1)); }
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: 6px;
+        font-family: ui-monospace, Consolas, monospace;
+        text-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+      }
+      .sub { font-size: 11px; letter-spacing: 2px; color: #5b7ba0; margin-top: -8px; }
+
+      .bar {
+        width: 200px;
+        height: 2px;
+        background: #12263f;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #38bdf8, #6366f1);
+        box-shadow: 0 0 10px #38bdf8;
+        animation: fill 2.1s cubic-bezier(0.3, 0.9, 0.3, 1) forwards;
+      }
+      @keyframes fill {
+        0% { width: 2%; }
+        35% { width: 42%; }
+        70% { width: 74%; }
+        100% { width: 100%; }
+      }
+
+      .boot {
+        height: 34px;
+        text-align: center;
+        font-size: 11px;
+        color: #6f8bb0;
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      .boot span {
+        display: block;
+        opacity: 0;
+        animation: line 0.5s ease forwards;
+      }
+      .boot span:nth-child(1) { animation-delay: 0.15s; }
+      .boot span:nth-child(2) { animation-delay: 0.85s; }
+      .boot span:nth-child(3) { animation-delay: 1.55s; }
+      @keyframes line {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <div class="eye-wrap">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <svg class="eye" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a5e8ff" />
+              <stop offset="0.5" stop-color="#38bdf8" />
+              <stop offset="1" stop-color="#2563eb" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="32" cy="32" rx="26" ry="15" fill="none" stroke="url(#g)" stroke-width="2.6" />
+          <circle cx="32" cy="32" r="9.5" fill="url(#g)" />
+          <circle cx="28.6" cy="28.6" r="3" fill="#e8f7ff" />
+        </svg>
+      </div>
+
+      <h1>FAIRY Ⅲ</h1>
+      <div class="sub">H.D.D · LOCAL TERMINAL</div>
+
+      <div class="bar"><i></i></div>
+
+      <div class="boot">
+        <span>初始化推理栈…</span>
+        <span>加载音色库 · 85 个…</span>
+        <span>连接本机引擎…</span>
+      </div>
+    </div>
+
+    <script>
+      // 供主进程调用：淡出后自行关闭
+      window.fadeOut = () => document.body.classList.add("out");
+      // 兜底：3.5 秒后自动淡出（主进程没来叫也不会卡住）
+      setTimeout(() => window.fadeOut(), 3500);
+    </script>
+  </body>
+</html>

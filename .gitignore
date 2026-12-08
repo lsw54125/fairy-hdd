@@ -1,0 +1,37 @@
+# ── 本地大件（约 45GB，不入库）─────────────────────────────
+# 推理模型权重（llm / asr / tts）
+models/
+# GPT-SoVITS 源码与预训练权重
+engines/
+# 独立 Python 3.11 运行时
+runtime/
+# 依赖
+node_modules/
+
+# ── 版权原因不入库 ────────────────────────────────────────
+# 克隆参考音色（米哈游角色配音）+ 头像
+voices/
+
+# ── 构建与产物 ───────────────────────────────────────────
+dist/
+*.gguf
+*.onnx
+*.safetensors
+*.pth
+
+# ── 运行日志 / 成片 / 截图 ────────────────────────────────
+logs/
+exports/
+*.log
+
+# ── IDE / 系统 ──────────────────────────────────────────
+.idea/workspace.xml
+.idea/shelf/
+.idea/markdown.xml
+.idea/httpRequests/
+.idea/queries/
+.idea/dataSources*
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.asar/

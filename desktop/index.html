@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fairy Ⅲ · H.D.D</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="scanlines"></div>
+    <div id="vignette"></div>
+
+    <!-- ============ 信息模式 ============ -->
+    <div id="info" class="mode active">
+      <aside id="rail">
+        <div class="brand">
+          <svg viewBox="0 0 64 64" class="eye">
+            <defs>
+              <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7dd3fc" />
+                <stop offset="1" stop-color="#2563eb" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="32" cy="32" rx="26" ry="15" fill="none" stroke="url(#eg)" stroke-width="3" />
+            <circle cx="32" cy="32" r="9" fill="url(#eg)" />
+            <circle cx="28.6" cy="28.6" r="2.8" fill="#e0f2fe" opacity=".9" />
+          </svg>
+          <div>
+            <h1 id="brand-name">FAIRY Ⅲ</h1>
+            <p>H.D.D · 本地终端</p>
+          </div>
+        </div>
+
+        <div class="rail-label">会话</div>
+        <div class="thread on">
+          <div class="avatar" id="thread-avatar">F</div>
+          <div class="meta">
+            <b id="thread-name">Fairy Ⅲ</b>
+            <span id="thread-last">在线 · 全离线推理</span>
+          </div>
+          <i class="dot"></i>
+        </div>
+        <div class="thread" id="btn-call-entry">
+          <div class="avatar call"><svg viewBox="0 0 24 24" class="ico"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M2 2l20 20" opacity=".6"/></svg></div>
+          <div class="meta">
+            <b>语音通话</b>
+            <span>点击发起通话模式</span>
+          </div>
+        </div>
+
+        <div class="rail-label">状态</div>
+        <div class="stat">
+          <div><span>语言模型</span><b id="st-llm">…</b></div>
+          <div><span>语音合成</span><b id="st-tts">…</b></div>
+          <div><span>当前音色</span><b id="st-voice">…</b></div>
+          <div><span>引擎</span><b id="st-engine">7801</b></div>
+        </div>
+
+        <div class="rail-actions">
+          <button id="btn-voices" class="hd">音色库</button>
+          <button id="btn-call" class="hd primary"><svg viewBox="0 0 24 24" class="ico inline"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M2 2l20 20" opacity=".6"/></svg> 发起通话</button>
+        </div>
+        <div class="foot">Fairy-DSH 人设 · Apache-2.0 署名</div>
+      </aside>
+
+      <main id="chat">
+        <header class="chat-head">
+          <svg viewBox="0 0 64 64" class="eye small"><ellipse cx="32" cy="32" rx="26" ry="15" fill="none" stroke="#38bdf8" stroke-width="4" /><circle cx="32" cy="32" r="9" fill="#38bdf8" /></svg>
+          <div>
+            <h2 id="chat-name">Fairy Ⅲ</h2>
+            <p id="head-sub">H.D.D 智能终端 · 信息模式</p>
+          </div>
+          <div class="head-actions">
+            <button id="btn-clear" class="mini">清空</button>
+          </div>
+        </header>
+        <div id="log"></div>
+        <form id="composer">
+          <button type="button" id="mic" title="按住说话"><svg viewBox="0 0 24 24" class="ico"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <input id="input" placeholder="向 Fairy 发送信息…（Enter 发送 / 按住右下麦克风说话）" autocomplete="off" />
+          <button id="send" type="submit">发送</button>
+        </form>
+        <div id="hint"></div>
+      </main>
+    </div>
+
+    <!-- ============ 通话模式 ============ -->
+    <div id="call" class="mode">
+      <div class="call-top">
+        <span id="call-timer">00:00</span>
+        <span id="call-state">已接通</span>
+      </div>
+
+      <div class="call-core">
+        <div class="halo" id="halo">
+          <svg viewBox="0 0 64 64" class="eye big">
+            <ellipse cx="32" cy="32" rx="26" ry="15" fill="none" stroke="#7dd3fc" stroke-width="2.6" />
+            <circle cx="32" cy="32" r="9" fill="#7dd3fc" />
+            <circle cx="28.6" cy="28.6" r="2.8" fill="#e0f2fe" />
+          </svg>
+        </div>
+        <h2 id="call-name">Fairy Ⅲ</h2>
+        <p class="call-sub" id="call-sub">直接说话，停顿一下我就能接上</p>
+      </div>
+
+      <canvas id="wave" width="900" height="120"></canvas>
+
+      <div class="subs">
+        <div class="line you" id="sub-you"></div>
+        <div class="line me" id="sub-me"></div>
+      </div>
+
+      <div class="call-actions">
+        <button id="btn-mute" class="round"><svg viewBox="0 0 24 24" class="ico"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button id="btn-hangup" class="round hangup"><svg viewBox="0 0 24 24" class="ico big"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M2 2l20 20" opacity=".6"/></svg></button>
+        <button id="btn-speaker" class="round"><svg viewBox="0 0 24 24" class="ico big"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8 8 0 0 1 0 12"/></svg></button>
+      </div>
+    </div>
+
+    <!-- 音色库 -->
+    <div id="vmodal" class="hidden">
+      <div class="card">
+        <h3>音色库</h3>
+        <input id="vfilter" placeholder="搜索音色：星铁 / 绝区零 / 雅 / 露西…" autocomplete="off" />
+        <div class="vwrap">
+          <div id="vlist" class="vlist"></div>
+          <div id="vwait" class="vwait hidden"><div class="spin"></div><span id="vwait-text">处理中…</span></div>
+        </div>
+        <button id="v-close" class="hd">关闭</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

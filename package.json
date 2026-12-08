@@ -1,0 +1,34 @@
+{
+  "name": "fairy-hdd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fairy Ⅲ · H.D.D —— 信息 + 通话双模式本地智能助手（LLM / ASR / 音色克隆 TTS 全离线）",
+  "author": "Fairy H.D.D",
+  "license": "SEE LICENSE IN ACKNOWLEDGEMENTS.md",
+  "main": "main.js",
+  "scripts": {
+    "engine": "node engine/server.mjs 7801",
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "shot": "electron . --shot --demo",
+    "health": "node -e \"fetch('http://127.0.0.1:7801/health').then(r=>r.json()).then(j=>console.log(JSON.stringify(j))).catch(()=>console.log('引擎未启动'))\"",
+    "check": "node scripts/check-models.mjs",
+    "setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-resources.ps1",
+    "dist": "electron-builder --config electron-builder.config.cjs --win nsis",
+    "dist:full": "cross-env FAIRY_FULL=1 electron-builder --config electron-builder.config.cjs --win nsis",
+    "dist:dir": "electron-builder --config electron-builder.config.cjs --win dir",
+    "icon": "node scripts/make-icon.mjs"
+  },
+  "dependencies": {
+    "node-llama-cpp": "3.22.3",
+    "@node-llama-cpp/win-x64-cuda": "3.22.3",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "cross-env": "^7.0.3",
+    "puppeteer-core": "^23.11.1"
+  }
+}
