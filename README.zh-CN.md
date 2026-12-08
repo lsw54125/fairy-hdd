@@ -7,6 +7,11 @@
 
 > 一个项目跑完：引擎服务 + Electron 界面 + 模型资源 + 打包脚本 + IDEA 运行配置。
 
+[![License: Apache 2.0](https://img.shields.io/github/license/lsw54125/fairy-hdd)](LICENSE)
+[![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?logo=windows&logoColor=white)](#已知限制)
+[![Docs: 中 / EN](https://img.shields.io/badge/docs-%E4%B8%AD%20%2F%20EN-2ea44f)](docs/IDEA.zh-CN.md)
+
 ```
 ┌──────────────────────────────────────────────────────────┐
 │ main.js / desktop/          Electron 界面（信息 + 通话）    │
@@ -22,6 +27,10 @@
                        │
         runtime/python311 · models · engines · voices
 ```
+
+![开机动画：眼徽 + 三重脉冲环 + 扫描线 + 进度条](docs/splash.png)
+
+*开机动画：初始化推理栈… → 加载音色库 · 85 个… → 连接本机引擎…*
 
 ## 文档索引
 
@@ -151,6 +160,7 @@ npm run icon        重新生成（Electron 渲染 → ffmpeg 缩放 → 打包 
 - [`docs/install-log.zh-CN.md`](docs/install-log.zh-CN.md) —— 安装实录、版本矩阵、踩坑与修复记录
 - [`docs/hardware-profile.zh-CN.md`](docs/hardware-profile.zh-CN.md) —— 硬件画像与选型依据
 - [`ACKNOWLEDGEMENTS.zh-CN.md`](ACKNOWLEDGEMENTS.zh-CN.md) —— 开源致谢（Fairy-DSH 人设 Apache-2.0 署名）
+- [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md) —— 开发环境、代码风格、双语文档要求
 - [`README-desktop.zh-CN.md`](README-desktop.zh-CN.md) —— 界面侧早期说明（历史文档）
 
 ## 已知限制

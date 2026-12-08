@@ -1,0 +1,96 @@
+name: Bug report / 问题报告
+description: Something does not work — engine, UI, voice, packaging. 有东西不正常：引擎、界面、音色、打包。
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please **redact** personal paths, user names and tokens from logs.
+        感谢反馈。日志里的个人路径、用户名、token 请先**涂掉**。
+        Do not paste voice samples of copyrighted characters. 请勿粘贴受版权保护角色的音色样本。
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight / 已确认
+      options:
+        - label: I ran `npm run check` and pasted the output below. 已跑 `npm run check` 并附上输出。
+          required: true
+        - label: I searched existing issues. 已搜索过现有 issue。
+          required: true
+        - label: This is not a question about model downloads from a blocked network. 这不是「模型下载不通」类问题（见 docs/install-log）。
+          required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 受影响模块
+      options:
+        - Engine service (engine/server.mjs) / 引擎服务
+        - Info mode UI / 信息模式界面
+        - Call mode (VAD, barge-in, subtitles) / 通话模式
+        - Voice cloning / TTS / 音色与配音
+        - ASR / 听写
+        - Packaging or installer / 打包与安装包
+        - Mobile pairing / 手机配对
+        - Docs / 文档
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / 版本
+      description: Release tag or commit SHA. 发布版本或 commit SHA。
+      placeholder: "1.0.0 / abc7661"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1. npm run engine
+        2. npm start
+        3. send two messages quickly
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual / 期望与实际
+      placeholder: |
+        Expected: both bubbles get an answer.
+        Actual: the first bubble keeps spinning.
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment / 环境
+      value: |
+        - Windows:
+        - GPU / VRAM / driver (nvidia-smi):
+        - Node (node -v):
+        - Electron:
+        - LLM model: 3B / 7B
+        - TTS engine: gpt-sovits / ming / sapi
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / 日志
+      description: Relevant lines from `logs/` (llm.log, tts.log, asr.log, start.log). 相关日志行。
+      render: text
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else / 其它
+      description: Screenshots, whether it also happens in packaged build, etc. 截图、是否在安装包版本也复现等。

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide / 贡献指南
+    url: https://github.com/lsw54125/fairy-hdd/blob/main/CONTRIBUTING.md
+    about: Style rules, dev setup, bilingual docs requirement. 代码风格、开发环境、双语文档要求。
+  - name: Install log and pitfalls / 安装实录与踩坑
+    url: https://github.com/lsw54125/fairy-hdd/blob/main/docs/install-log.md
+    about: Network mirrors, model downloads, winCodeSign and other install-time failures. 国内镜像、模型下载、打包报错等安装期问题。
+  - name: Hardware profile and VRAM budget / 硬件画像与显存预算
+    url: https://github.com/lsw54125/fairy-hdd/blob/main/docs/hardware-profile.md
+    about: Read this before reporting OOM or slow inference. 报 OOM / 速度慢之前先看这里。

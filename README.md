@@ -7,6 +7,11 @@ inference running on the local machine (LLM · dictation ASR · voice-cloning TT
 
 > One project ships it all: engine service + Electron UI + model resources + packaging scripts + IDEA run configurations.
 
+[![License: Apache 2.0](https://img.shields.io/github/license/lsw54125/fairy-hdd)](LICENSE)
+[![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?logo=windows&logoColor=white)](#known-limitations)
+[![Docs: 中 / EN](https://img.shields.io/badge/docs-%E4%B8%AD%20%2F%20EN-2ea44f)](docs/IDEA.md)
+
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │ main.js / desktop/  Electron UI (info mode + call mode)                │
@@ -23,6 +28,10 @@ inference running on the local machine (LLM · dictation ASR · voice-cloning TT
                                │
                                runtime/python311 · models · engines · voices
 ```
+
+![Startup splash screen: eye emblem, triple pulse rings, scanline, progress bar](docs/splash.png)
+
+*Startup splash (Chinese UI text): “initializing inference stack…” → “loading voice library · 85 voices…” → “connecting to the local engine…”*
 
 ## Document Index
 
@@ -152,6 +161,7 @@ Measured (RTX 3060 Laptop 6GB): LLM first token 45ms, dictation RTF 0.04, TTS fi
 - [`docs/install-log.md`](docs/install-log.md) — install log, version matrix, pitfalls and fixes
 - [`docs/hardware-profile.md`](docs/hardware-profile.md) — hardware profile and selection rationale
 - [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md) — open-source acknowledgements (Fairy-DSH persona, Apache-2.0 attribution)
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — dev setup, style rules, bilingual docs requirement
 - [`README-desktop.md`](README-desktop.md) — early UI-side notes (historical document)
 
 Each of these docs has a Chinese counterpart named `*.zh-CN.md`.

@@ -1,0 +1,53 @@
+name: Feature request / 功能建议
+description: Suggest an idea or an improvement. 提一个想法或改进。
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 想解决什么
+      description: What is painful or missing today? 现在的痛点或缺口是什么？
+      placeholder: 6GB VRAM cannot keep 7B and TTS resident at the same time, so ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / 建议做法
+      description: What should happen instead? Rough design is fine. 期望的行为，粗略设计即可。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope / 影响面
+      options:
+        - UI only / 只改界面
+        - Engine only / 只改引擎
+        - Both engine and UI / 引擎与界面
+        - Docs and tooling / 文档与工具
+        - Not sure / 不确定
+    validations:
+      required: true
+
+  - type: dropdown
+    id: budget
+    attributes:
+      label: Resource impact / 资源开销
+      description: This project targets a 6GB laptop GPU. 本项目以 6GB 笔记本显卡为上限。
+      options:
+        - No extra VRAM / RAM / 不额外占显存或内存
+        - Extra VRAM (please state the figure below) / 需要额外显存（请在下面写明）
+        - Extra CPU or latency (please state the figure below) / 增加 CPU 或延迟（请写明）
+        - No idea yet / 还没评估
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / 备选方案
+      description: What else did you try or reject, and why? 试过或排除过什么方案，为什么？

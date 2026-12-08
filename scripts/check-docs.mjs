@@ -22,6 +22,8 @@ const files = [
   "NOTICE",
   "NOTICE.zh-CN.md",
   "LICENSE.zh-CN.md",
+  "CONTRIBUTING.md",
+  "CONTRIBUTING.zh-CN.md",
   "docs/IDEA.md",
   "docs/IDEA.zh-CN.md",
   "docs/install-log.md",
@@ -88,6 +90,7 @@ const pairs = [
   ["README-desktop.md", "README-desktop.zh-CN.md"],
   ["ACKNOWLEDGEMENTS.md", "ACKNOWLEDGEMENTS.zh-CN.md"],
   ["NOTICE", "NOTICE.zh-CN.md"],
+  ["CONTRIBUTING.md", "CONTRIBUTING.zh-CN.md"],
   ["docs/IDEA.md", "docs/IDEA.zh-CN.md"],
   ["docs/install-log.md", "docs/install-log.zh-CN.md"],
   ["docs/hardware-profile.md", "docs/hardware-profile.zh-CN.md"],
@@ -102,3 +105,4 @@ for (const [en, zh] of pairs) {
   console.log(`${ok ? "✅" : "❌"} 切换链接 ${en} ⇄ ${zh}`);
 }
 console.log(fail ? `\n有 ${fail} 项问题` : "\n全部通过");
+process.exitCode = fail ? 1 : 0;
