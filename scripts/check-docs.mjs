@@ -30,6 +30,8 @@ const files = [
   "docs/install-log.zh-CN.md",
   "docs/hardware-profile.md",
   "docs/hardware-profile.zh-CN.md",
+  "docs/LEARNING.md",
+  "docs/LEARNING.zh-CN.md",
 ];
 
 let fail = 0;
@@ -94,6 +96,7 @@ const pairs = [
   ["docs/IDEA.md", "docs/IDEA.zh-CN.md"],
   ["docs/install-log.md", "docs/install-log.zh-CN.md"],
   ["docs/hardware-profile.md", "docs/hardware-profile.zh-CN.md"],
+  ["docs/LEARNING.md", "docs/LEARNING.zh-CN.md"],
 ];
 for (const [en, zh] of pairs) {
   const a = fs.readFileSync(en, "utf8");

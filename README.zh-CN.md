@@ -158,6 +158,7 @@ npm run icon        重新生成（Electron 渲染 → ffmpeg 缩放 → 打包 
 
 ## 文档
 
+- [`docs/LEARNING.zh-CN.md`](docs/LEARNING.zh-CN.md) —— 学习指南：从看懂到会改到会加功能
 - [`docs/IDEA.zh-CN.md`](docs/IDEA.zh-CN.md) —— IDEA 打开 / 运行 / 打包
 - [`docs/install-log.zh-CN.md`](docs/install-log.zh-CN.md) —— 安装实录、版本矩阵、踩坑与修复记录
 - [`docs/hardware-profile.zh-CN.md`](docs/hardware-profile.zh-CN.md) —— 硬件画像与选型依据

@@ -159,6 +159,7 @@ Measured (RTX 3060 Laptop 6GB): LLM first token 45ms, dictation RTF 0.04, TTS fi
 
 ## Documents
 
+- [`docs/LEARNING.md`](docs/LEARNING.md) — learning guide: from reading the code to modifying and extending it
 - [`docs/IDEA.md`](docs/IDEA.md) — opening / running / packaging in IDEA
 - [`docs/install-log.md`](docs/install-log.md) — install log, version matrix, pitfalls and fixes
 - [`docs/hardware-profile.md`](docs/hardware-profile.md) — hardware profile and selection rationale
