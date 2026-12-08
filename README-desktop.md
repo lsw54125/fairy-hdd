@@ -1,141 +1,143 @@
-# Fairy Ⅲ · H.D.D —— 信息 + 通话双模式本地智能助手
+# Fairy Ⅲ · H.D.D — Info + Call dual-mode local assistant
 
-绝区零「Fairy」风格的双模式桌面助手，**全部推理在本机**（LLM + 听写 + 音色克隆配音）。
-界面是 H.D.D 终端风格（深蓝 / 扫描线 / 眼徽呼吸光晕），人设取自 `Chengzhibense/Fairy-DSH`（Apache-2.0，已署名）。
+**English** · [中文](README-desktop.zh-CN.md)
+
+A dual-mode desktop assistant in the style of Zenless Zone Zero's "Fairy", with **all inference running on this machine** (LLM + dictation + voice-cloned speech).
+The UI follows the H.D.D terminal style (deep blue / scanlines / breathing eye-emblem glow), and the persona comes from `Chengzhibense/Fairy-DSH` (Apache-2.0, attributed).
 
 ```
-┌──────────────────────────────────────────────┐
-│ FairyCall（本仓库，纯 UI）                    │
-│   信息模式：会话列表 + 气泡 + 按住说话          │
-│   通话模式：全屏来电/通话 + VAD 自动接话 + 打断  │
-└───────────────┬──────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────┐
+│ FairyCall (this repo, UI only)                                       │
+│   Info mode: session list + bubbles + hold-to-talk                   │
+│   Call mode: fullscreen call + VAD auto-turn + barge-in              │
+└───────────────┬──────────────────────────────────────────────────────┘
                 │ WebSocket ws://127.0.0.1:7801/ws
-┌───────────────▼──────────────────────────────┐
-│ 引擎服务  E:\Game\Fairy\engine-server.mjs      │
-│   LLM  Qwen2.5-3B/7B (llama.cpp + CUDA)       │
-│   ASR  SenseVoice int8 (sherpa-onnx, CPU)     │
-│   TTS  GPT-SoVITS v2 + 85 个音色（崩铁/绝区零）  │
-└──────────────────────────────────────────────┘
+┌───────────────▼──────────────────────────────────────────────────────┐
+│ Engine service  E:\Game\Fairy\engine-server.mjs                      │
+│   LLM  Qwen2.5-3B/7B (llama.cpp + CUDA)                              │
+│   ASR  SenseVoice int8 (sherpa-onnx, CPU)                            │
+│   TTS  GPT-SoVITS v2 + 85 voices (Honkai: Star Rail / ZZZ)           │
+└──────────────────────────────────────────────────────────────────────┘
 ```
 
-**为什么不重装模型**：引擎就在 `E:\Game\Fairy`（17GB 推理栈 + 85 个音色），本仓库只做界面，
-换音色、换模型档位、逐字跟读全部复用同一套服务，显存不会被两个 App 各占一份。
+**Why no model reinstall**: the engine already lives in `E:\Game\Fairy` (17GB inference stack + 85 voices) and this repo only provides the UI.
+Changing voices, changing model tiers and word-by-word reveal all reuse the same service, so VRAM is never split between two apps.
 
-## 文档索引
+## Contents
 
-- [启动](#启动)
-- [两种模式](#两种模式)
-  - [信息模式](#信息模式)
-  - [通话模式](#通话模式)
-- [延迟实测（RTX 3060 Laptop 6GB）](#延迟实测rtx-3060-laptop-6gb)
-- [人设](#人设)
-- [音色头像](#音色头像)
-- [已知问题与修复记录](#已知问题与修复记录)
-- [已知限制](#已知限制)
+- [Getting started](#getting-started)
+- [Two modes](#two-modes)
+  - [Info mode](#info-mode)
+  - [Call mode](#call-mode)
+- [Measured latency (RTX 3060 Laptop 6GB)](#measured-latency-rtx-3060-laptop-6gb)
+- [Persona](#persona)
+- [Voice avatars](#voice-avatars)
+- [Known issues and fix log](#known-issues-and-fix-log)
+- [Known limitations](#known-limitations)
 
-## 启动
+## Getting started
 
 ```powershell
 cd E:\Game\FairyCall
-.\scripts\start.ps1          # 自动检查/拉起引擎，然后开界面
+.\scripts\start.ps1          # check/launch the engine automatically, then open the UI
 ```
 
-或者分开：
+Or start the two halves separately:
 
 ```powershell
-node E:\Game\Fairy\engine-server.mjs 7801   # 终端 1：引擎
-cd E:\Game\FairyCall; .\node_modules\electron\dist\electron.exe .   # 终端 2：界面
+node E:\Game\Fairy\engine-server.mjs 7801   # terminal 1: engine
+cd E:\Game\FairyCall; .\node_modules\electron\dist\electron.exe .   # terminal 2: UI
 ```
 
-引擎健康检查：`curl http://127.0.0.1:7801/health`
+Engine health check: `curl http://127.0.0.1:7801/health`
 
-## 两种模式
+## Two modes
 
-### 信息模式
-- 左侧会话列表（Fairy Ⅲ / 语音通话入口 / 状态面板 / 音色库）
-- 发消息 → 大模型流式出字 → **气泡文字跟着语音逐字出现**（不是先秒出全文）
-- 按住麦克风说话 → SenseVoice 听写 → 自动发送
+### Info mode
+- Session list on the left (Fairy Ⅲ / voice call entry / status panel / voice library)
+- Send a message → the model streams tokens → **bubble text appears word by word along with the speech** (the full text is not dumped at once)
+- Hold the mic to talk → SenseVoice dictation → sent automatically
 
-### 通话模式
-- 点「发起通话」进入全屏通话页：眼徽呼吸光晕 + 通话计时 + 实时波形 + 双行字幕
-- **自动断句**：能量 VAD，说话开始录音、静音 700ms 判定说完
-- **可打断（barge-in）**：她说话时你开口（持续 350ms）→ 立刻停播转听话
-- 静音 / 挂断（挂断后回到信息模式并写入通话记录）
-- 播放她自己的声音时阈值会自动抬高 2.2 倍，减少扬声器回声误触发
+### Call mode
+- Tap "Start call" to enter the fullscreen call page: breathing eye-emblem glow + call timer + live waveform + two-line subtitles
+- **Automatic segmentation**: energy VAD — recording starts when you speak, and 700ms of silence marks the end of an utterance
+- **Barge-in**: if you start speaking (sustained 350ms) while she is talking → playback stops immediately and she listens
+- Mute / hang up (hanging up returns to Info mode and writes a call record)
+- While her own voice is playing the threshold is raised 2.2× to reduce false triggers from speaker echo
 
-## 延迟实测（RTX 3060 Laptop 6GB）
+## Measured latency (RTX 3060 Laptop 6GB)
 
-| 环节 | 耗时 |
+| Stage | Time |
 | --- | --- |
-| LLM 首字（热） | **45ms**，整句 136ms |
-| 听写 | 8 秒音频 → 340ms（RTF 0.04，CPU） |
-| TTS 首句（25 字） | ≈3.2s（冷）/ 缓存音色更快 |
-| 通话首声 | 约 1.5–4 秒（取决于句子长度与是否首次加载音色） |
+| LLM first token (warm) | **45ms**, 136ms for the whole sentence |
+| Dictation | 8 seconds of audio → 340ms (RTF 0.04, CPU) |
+| TTS first sentence (25 characters) | ≈3.2s (cold) / faster with a cached voice |
+| First call audio | about 1.5–4 seconds (depends on sentence length and on whether the voice is loaded for the first time) |
 
-## 人设
+## Persona
 
-`persona/` 下是 Fairy-DSH 的人设资产，`main.js` 把它们组装成 system prompt（称呼「绳匠」、
-冷静务实、单句约 25 字、先结论后细节、不卖萌不编造）。想改人设直接编辑 `main.js` 的 `buildPersona()`。
+`persona/` holds the Fairy-DSH persona assets, and `main.js` assembles them into the system prompt (calls the user "Proxy",
+calm and pragmatic, about 25 characters per sentence, conclusion before details, no cutesy act, no invention). To change the persona, edit `buildPersona()` in `main.js`.
 
-## 音色头像
+## Voice avatars
 
-每个音色都有头像，出现在**音色库列表、聊天气泡、通话页光晕中心**：
+Every voice has an avatar, shown in the **voice library list, chat bubbles and the centre of the call-page glow**:
 
-| 情况 | 表现 |
+| Case | Behaviour |
 | --- | --- |
-| `E:\Game\Fairy\voices\avatars\<角色名>.<png/jpg/webp/gif>` 存在 | 直接用这张图（`GET /avatar?name=…`，带 1 天缓存） |
-| 没有图 | 按名字哈希生成**确定性渐变 + 首字**（同一角色每次颜色一致，不会闪） |
+| `E:\Game\Fairy\voices\avatars\<character>.<png/jpg/webp/gif>` exists | Use that image directly (`GET /avatar?name=…`, cached for 1 day) |
+| No image | Derive a **deterministic gradient + first character** from the name hash (same character, same colour every time, no flicker) |
 
-文件名支持两种写法（引擎自动去 `星铁-` / `绝区零-` / `sapi-` 前缀匹配）：
+Two filename styles are accepted (the engine strips the `星铁-` / `绝区零-` / `sapi-` prefixes automatically when matching):
 
 ```
-voices/avatars/希儿.png          ← 推荐
-voices/avatars/星铁-希儿.png     ← 也认
+voices/avatars/希儿.png          ← recommended
+voices/avatars/星铁-希儿.png     ← also accepted
 ```
 
-批量导入：
+Batch import:
 
 ```powershell
-.\scripts\import-avatars.ps1 -From "D:\图片\米哈游"   # 图片按角色名命名
-.\scripts\import-avatars.ps1 -List                    # 看已有头像
+.\scripts\import-avatars.ps1 -From "D:\图片\米哈游"   # images named after the character
+.\scripts\import-avatars.ps1 -List                    # list existing avatars
 ```
 
-仓库里已放了一张 `11号.png`（程序生成占位图），可以在音色库看到「11号」用图片、其它角色用渐变首字。
+The repo already ships one `11号.png` (a generated placeholder), so in the voice library you can see "11号" using an image while other characters use the gradient plus first character.
 
-## 仓库结构
+## Repository layout
 
 ```
 FairyCall
-├─ main.js                 Electron 主进程（人设组装 / 窗口 / 截图与演示钩子）
-├─ preload.cjs             暴露 persona 与引擎地址
-├─ app\renderer\           信息模式 + 通话模式（index.html / style.css / app.js）
-├─ persona\                Fairy-DSH 人设 JSON + LICENSE/NOTICE（Apache-2.0）
-├─ scripts\start.ps1       一键启动（引擎 + 界面）
-├─ scripts\test-*.mjs      引擎 WS 端到端 / 延迟测试
-└─ logs\                   运行日志与截图
+├─ main.js                 Electron main process (persona assembly / window / screenshot and demo hooks)
+├─ preload.cjs             exposes the persona and the engine address
+├─ app\renderer\           Info mode + Call mode (index.html / style.css / app.js)
+├─ persona\                Fairy-DSH persona JSON + LICENSE/NOTICE (Apache-2.0)
+├─ scripts\start.ps1       one-shot launcher (engine + UI)
+├─ scripts\test-*.mjs      engine WebSocket end-to-end / latency tests
+└─ logs\                   runtime logs and screenshots
 ```
 
-## 已知问题与修复记录
+## Known issues and fix log
 
-| 现象 | 根因 | 修法 |
+| Symptom | Root cause | Fix |
 | --- | --- | --- |
-| 语音没识别出来时，日志里冒出「🎤 ·」和只有一个「·」的气泡 | SenseVoice 对静音返回纯标点，前端当成有效文本发了出去 | 引擎按 `\p{L}\p{N}` 过滤，纯标点/空白→返回空；前端 `meaningfulText()` 再挡一层，只提示「没听清，再说一次？」 |
-| 连发第二条消息时，**第一条气泡永远停在转圈**（"Fairy 正在思考…"） | ① node-llama-cpp 的会话不可并发 `prompt`，第二条请求把第一条挂住；② 第一条被新消息顶掉后没人补文字 | ① 引擎里 `chatChain` 串行化所有 chat，新消息先作废旧 sid（打断旧朗读）；② 渲染端 `converse` 加 `finish()`：被打断/超时/出错时都把已收到的回复补进气泡并清掉光标；再配 45 秒看门狗 |
-| 逐字跟读偶尔卡住不动 | 某些 wav 的 `audio.duration` 为 `Infinity`，`currentTime/duration` 恒为 0 | `playSegment` 加时间兜底：按「字数/12 字每秒」算进度，取两者较大值；再兜底 1.6 倍时长强制收尾 |
-| 先弹出整段文字，过一会儿又从 0 重新逐字（看着像重播） | `reply` 到达时我为了「不留空白」把整段文字先铺上了，等第一段音频到达后 `drain` 又从 0 开始揭示 | 删掉 `reply` 阶段的预填；首句音频到达前只显示转圈光标 + 提示「正在合成语音… 1.2s（第一句好了就开始逐字跟读）」，到达后从 0 单调增长 |
-| 合成语音那几秒气泡全空 | 只有开播才开始写文字 | 提示区改成「正在合成语音…（逐字跟读会在播放时出现）」→ 开播后「正在朗读…（剩余部分边念边合成）」 |
-| 通话页空字幕留下两个孤立深色小方块 | 空的 `<div class="line">` 仍占位并带背景 | `.subs .line:empty{display:none}` |
-| 挂断按钮是个白疙瘩 | 手绘 SVG 路径算错 | 换标准 phone-off 轮廓（`M22 16.92v3a2 2…`） |
-| 音色库最后一行被「关闭」按钮压住 / 选中的模型音色不显示「使用中」 | 列表无底部留白；徽标是二选一 | 加 `padding-bottom:8px` + `scrollbar-gutter:stable`；徽标改成可同时显示 |
+| When speech is not recognised, the log shows "🎤 ·" and a bubble holding a single "·" | SenseVoice returns pure punctuation for silence and the front end sent it out as valid text | The engine filters on `\p{L}\p{N}`, so pure punctuation/whitespace → empty string; the front end blocks it once more in `meaningfulText()` and only hints "Didn't catch that, please say it again?" |
+| Sending a second message leaves **the first bubble spinning forever** ("Fairy is thinking…") | ① node-llama-cpp sessions cannot `prompt` concurrently, so the second request hangs the first; ② once the first request is superseded by the new message nobody fills in its text | ① Serialise every chat through `chatChain` in the engine, and have a new message invalidate the old sid first (interrupting the old reading); ② add `finish()` to `converse` on the renderer side so that on interrupt/timeout/error the reply received so far is appended to the bubble and the cursor cleared; plus a 45-second watchdog |
+| Word-by-word reveal sometimes freezes | For some wav files `audio.duration` is `Infinity`, so `currentTime/duration` stays 0 | `playSegment` gains a time fallback: derive progress from "characters / 12 per second" and take the larger of the two; a second fallback forces the reveal to finish at 1.6× the duration |
+| The whole text appears first, then a moment later reveals from 0 again (looks like a replay) | When `reply` arrived I pre-filled the whole text to avoid a blank bubble, and later `drain` started revealing from 0 again once the first audio segment arrived | Removed the pre-fill in the `reply` stage; before the first sentence's audio arrives only the spinner cursor is shown plus the hint "Synthesising speech… 1.2s (word-by-word reveal starts as soon as the first sentence is ready)", and after it arrives the reveal grows monotonically from 0 |
+| The bubble stays empty during the seconds spent synthesising | Text is only written once playback starts | The hint area now reads "Synthesising speech… (word-by-word reveal appears during playback)" → after playback starts, "Reading aloud… (the rest is synthesised as it is read)" |
+| Empty subtitles on the call page leave two isolated dark little squares | Empty `<div class="line">` elements still take space and carry a background | `.subs .line:empty{display:none}` |
+| The hang-up button is a white blob | The hand-drawn SVG path was computed wrong | Replaced with the standard phone-off outline (`M22 16.92v3a2 2…`) |
+| The last row of the voice library is covered by the "Close" button / the selected model voice does not show "in use" | The list has no bottom padding; the badge was either-or | Added `padding-bottom:8px` + `scrollbar-gutter:stable`; the badge now shows both at once |
 
-另外把切句粒度从 ≤30 字改成 **≤16 字**（`TtsClient.splitSentences`），首句合成从 4.7 秒压到 **2.3 秒**，
-句间停顿略多但更接近真人换气；`--flash` 钩子会每 100ms 采样气泡文字长度并断言**单调增长**（不能回退）。
+The sentence-splitting granularity was also changed from ≤30 characters to **≤16 characters** (`TtsClient.splitSentences`), cutting first-sentence synthesis from 4.7 seconds to **2.3 seconds**;
+pauses between sentences are slightly longer but closer to real breathing. The `--flash` hook samples the bubble text length every 100ms and asserts that it **grows monotonically** (it must never go back).
 
-回归脚本：`node scripts/test-interrupt.mjs`（连发两条，验证串行化与打断）、
-`node scripts/test-oneturn.mjs`（单轮端到端时序）、`npx electron . --shot --interrupt`（UI 层断言气泡非空、无转圈）。
+Regression scripts: `node scripts/test-interrupt.mjs` (sends two messages in a row and verifies serialisation and interruption),
+`node scripts/test-oneturn.mjs` (single-turn end-to-end timing), `npx electron . --shot --interrupt` (UI-level assertions that the bubble is non-empty and shows no spinner).
 
-## 已知限制
+## Known limitations
 
-- 通话模式目前是**半双工打断**（靠阈值判定），没有做真正的回声消除参考信号；外放大音量时建议戴耳机
-- VAD 是能量阈值法，嘈杂环境可能误触发，可在 `app.js` 里调 `base` 阈值
-- 同一时间只建议跑一个前端（引擎单实例，显存 4.3GB / 6GB）
+- Call mode is currently **half-duplex barge-in** (decided by a threshold); there is no true echo-cancellation reference signal, so headphones are recommended when the speaker is loud
+- VAD is an energy-threshold method and can false-trigger in noisy environments; tune the `base` threshold in `app.js`
+- Only one front end should run at a time (single engine instance, 4.3GB / 6GB VRAM)

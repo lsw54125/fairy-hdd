@@ -1,37 +1,39 @@
-# 开源致谢 · Acknowledgements
+# Open-source acknowledgements
 
-## 人设与视觉参考
+**English** · [中文](ACKNOWLEDGEMENTS.zh-CN.md)
 
-| 项目 | 用途 | 许可 |
+## Persona and visual references
+
+| Project | Purpose | Licence |
 | --- | --- | --- |
-| **Fairy-DSH** — https://github.com/Chengzhibense/Fairy-DSH | Fairy 人设资产（`fairy_personality.json` / `fairy_speech_style.json` / `fairy_canon.json` / `fairy_world_view.json`）、H.D.D 终端视觉方向 | **Apache-2.0**，LICENSE 与 NOTICE 见 `persona/` |
-| **AssassinVIX/fairy-zzz-plugin** — https://github.com/AssassinVIX/fairy-zzz-plugin | H.D.D 主题的早期实现（视觉参考） | MIT |
-| **SkyWingDN/dsh-fairy-zzz** — https://github.com/SkyWingDN/dsh-fairy-zzz | 上述两者的整合优化版（视觉参考） | 见仓库 |
+| **Fairy-DSH** — https://github.com/Chengzhibense/Fairy-DSH | Fairy persona assets (`fairy_personality.json` / `fairy_speech_style.json` / `fairy_canon.json` / `fairy_world_view.json`), H.D.D terminal visual direction | **Apache-2.0**, see `desktop/persona/` for LICENSE and NOTICE |
+| **AssassinVIX/fairy-zzz-plugin** — https://github.com/AssassinVIX/fairy-zzz-plugin | Early implementation of the H.D.D theme (visual reference) | MIT |
+| **SkyWingDN/dsh-fairy-zzz** — https://github.com/SkyWingDN/dsh-fairy-zzz | Integrated and optimised version of the two above (visual reference) | see the repository |
 
-> 「绝区零 / Zenless Zone Zero」「Fairy」相关名称与形象版权归 miHoYo / HoYoverse 所有。
-> 本项目不包含任何游戏原始素材；Apache-2.0 许可**不授予**上述名称、商标与角色形象的使用权。
+> The names and character designs associated with "Zenless Zone Zero" and "Fairy" are copyrighted by miHoYo / HoYoverse.
+> This project contains no original game assets; the Apache-2.0 licence **does not grant** any right to use those names, trademarks or character designs.
 
-## 推理引擎（复用 `E:\Game\Fairy`）
+## Inference engines (reusing `E:\Game\Fairy`)
 
-| 项目 | 在本项目承担 |
+| Project | Role in this project |
 | --- | --- |
-| **GPT-SoVITS** — https://github.com/RVC-Boss/GPT-SoVITS | 音色克隆配音（85 个音色：崩铁 / 绝区零 / ATRI / 系统音色） |
-| **SenseVoice** — https://github.com/FunAudioLLM/SenseVoice | 本地听写（中/英/日/韩/粤） |
-| **sherpa-onnx** — https://github.com/k2-fsa/sherpa-onnx | 听写 ONNX 推理（CPU，RTF 0.04） |
-| **llama.cpp**（经 node-llama-cpp 绑定） | LLM 推理后端（Qwen2.5-3B/7B） |
-| **Ming-3.0-tts** — https://github.com/inclusionAI/Ming-3.0-tts | 低配 TTS 引擎（已接入，实测质量不达标，默认不启用） |
-| **Fish Speech** — https://github.com/fishaudio/fish-speech | 高配上游（本机显存不足，未安装） |
-| **IndexTTS** — https://github.com/index-tts/index-tts | 备用 TTS（接口位保留） |
+| **GPT-SoVITS** — https://github.com/RVC-Boss/GPT-SoVITS | Voice-cloned speech (85 voices: Honkai: Star Rail / Zenless Zone Zero / ATRI / system voices) |
+| **SenseVoice** — https://github.com/FunAudioLLM/SenseVoice | Local dictation (Chinese / English / Japanese / Korean / Cantonese) |
+| **sherpa-onnx** — https://github.com/k2-fsa/sherpa-onnx | Dictation ONNX inference (CPU, RTF 0.04) |
+| **llama.cpp** (through the node-llama-cpp bindings) | LLM inference backend (Qwen2.5-3B/7B) |
+| **Ming-3.0-tts** — https://github.com/inclusionAI/Ming-3.0-tts | Low-spec TTS engine (integrated, but measured quality fell short, so it is disabled by default) |
+| **Fish Speech** — https://github.com/fishaudio/fish-speech | High-spec upstream (not enough local VRAM, not installed) |
+| **IndexTTS** — https://github.com/index-tts/index-tts | Spare TTS (interface slot reserved) |
 
-## 应用外壳与工具链
+## App shell and toolchain
 
-| 项目 | 用途 |
+| Project | Purpose |
 | --- | --- |
-| **Electron** — https://github.com/electron/electron | 桌面应用壳 |
-| **ws** — https://github.com/websockets/ws | 引擎与界面之间的本地 WebSocket |
-| **FFmpeg** — https://github.com/FFmpeg/FFmpeg | 通话/听写音频转码 |
-| **node-qrcode** / **pngjs** | 手机扫码配对二维码（引擎侧能力） |
-| **Puppeteer** | 成片截帧（引擎侧能力） |
-| **PyTorch** — https://github.com/pytorch/pytorch · **Transformers** — https://github.com/huggingface/transformers | 底层依赖 |
+| **Electron** — https://github.com/electron/electron | Desktop app shell |
+| **ws** — https://github.com/websockets/ws | Local WebSocket between the engine and the UI |
+| **FFmpeg** — https://github.com/FFmpeg/FFmpeg | Audio transcoding for calls and dictation |
+| **node-qrcode** / **pngjs** | Phone pairing QR code (engine-side capability) |
+| **Puppeteer** | Frame capture from finished video (engine-side capability) |
+| **PyTorch** — https://github.com/pytorch/pytorch · **Transformers** — https://github.com/huggingface/transformers | Underlying dependencies |
 
-各组件许可以其仓库为准。
+Each component is licensed per its own repository.

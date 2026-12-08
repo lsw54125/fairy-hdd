@@ -1,170 +1,176 @@
 # Fairy Ⅲ · H.D.D
 
-绝区零「Fairy」风格的**双模式本地智能助手**：信息模式 + 通话模式，全部推理在本机完成
-（LLM · 听写 ASR · 音色克隆 TTS），界面为 H.D.D 终端风格。
+**English** · [中文](README.zh-CN.md)
 
-> 一个项目跑完：引擎服务 + Electron 界面 + 模型资源 + 打包脚本 + IDEA 运行配置。
+A **dual-mode local assistant** in the *Zenless Zone Zero* "Fairy" style: info mode + call mode, with all
+inference running on the local machine (LLM · dictation ASR · voice-cloning TTS), wrapped in an H.D.D terminal UI.
+
+> One project ships it all: engine service + Electron UI + model resources + packaging scripts + IDEA run configurations.
 
 ```
-┌──────────────────────────────────────────────────────────┐
-│ main.js / desktop/          Electron 界面（信息 + 通话）    │
-│   信息模式：会话列表 / 气泡 / 按住说话                        │
-│   通话模式：VAD 自动接话 / 打断 / 波形 / 逐字字幕              │
-└──────────────────────┬───────────────────────────────────┘
-                       │ WebSocket  ws://127.0.0.1:7801/ws
-┌──────────────────────▼───────────────────────────────────┐
-│ engine/server.mjs           引擎服务（独立进程，自动拉起）     │
-│   engine/lib/*.mjs          LLM / ASR / TTS 客户端封装       │
-│   engine/py/*.py            Python 旁路（sherpa-onnx / SoVITS）│
-└──────────────────────┬───────────────────────────────────┘
-                       │
-        runtime/python311 · models · engines · voices
+┌────────────────────────────────────────────────────────────────────────┐
+│ main.js / desktop/  Electron UI (info mode + call mode)                │
+│   Info mode:        session list / bubbles / hold-to-talk              │
+│   Call mode:        VAD auto turn-taking / barge-in / waveform /       │
+│                     word-by-word subtitles                             │
+└──────────────────────────────┬─────────────────────────────────────────┘
+                               │ WebSocket  ws://127.0.0.1:7801/ws
+┌──────────────────────────────▼─────────────────────────────────────────┐
+│ engine/server.mjs   Engine service (standalone process, auto-launched) │
+│   engine/lib/*.mjs  LLM / ASR / TTS client wrappers                    │
+│   engine/py/*.py    Python sidecar (sherpa-onnx / SoVITS)              │
+└──────────────────────────────┬─────────────────────────────────────────┘
+                               │
+                               runtime/python311 · models · engines · voices
 ```
 
-## 文档索引
+## Document Index
 
-- [快速开始](#快速开始)
-- [打包成 exe 安装包](#打包成-exe-安装包)
-- [用 IntelliJ IDEA 打开](#用-intellij-idea-打开)
-- [开机动画](#开机动画)
-- [图标](#图标)
-- [功能](#功能)
-- [文档](#文档)
-- [已知限制](#已知限制)
-- [许可证](#许可证)
+- [Quick Start](#quick-start)
+- [Packaging into an EXE Installer](#packaging-into-an-exe-installer)
+- [Opening in IntelliJ IDEA](#opening-in-intellij-idea)
+- [Splash Animation](#splash-animation)
+- [Icon](#icon)
+- [Features](#features)
+- [Documents](#documents)
+- [Known Limitations](#known-limitations)
+- [License](#license)
 
-## 仓库结构
+## Repository Layout
 
 ```
 Fairy/
-├─ main.js                    Electron 主进程（窗口 / 自动拉起引擎 / 资源自检 / 测试钩子）
-├─ preload.cjs                暴露人设与引擎地址
-├─ desktop/                   界面
+├─ main.js                    Electron main process (window / auto-launch engine / resource self-check / test hooks)
+├─ preload.cjs                exposes the persona and the engine address
+├─ desktop/                   UI
 │  ├─ index.html  style.css  app.js
-│  └─ persona/                Fairy-DSH 人设 JSON（Apache-2.0 署名）
+│  └─ persona/                Fairy-DSH persona JSON (Apache-2.0 attribution)
 ├─ engine/
-│  ├─ server.mjs              引擎服务（WS + /health + /avatar）
+│  ├─ server.mjs              engine service (WS + /health + /avatar)
 │  ├─ lib/                    llm.mjs · asr.mjs · tts.mjs · voices.mjs · config.mjs …
 │  └─ py/                     asr_server.py · tts_server.py · ming_server.py
 ├─ scripts/
-│  ├─ engine/                 引擎侧诊断（试音、基准、权重探测）
-│  ├─ desktop/                界面侧探针（名字/记忆/中断/布局）+ start.ps1
-│  ├─ check-models.mjs        资源自检
-│  ├─ setup-resources.ps1     一键补齐模型/引擎/运行时
-│  └─ fetch*.sh pdl.sh …      国内镜像下载工具
-├─ runtime/                   Python 3.11（独立，不污染系统）
-├─ models/                    llm / asr / tts 权重
-├─ engines/GPT-SoVITS/        TTS 源码（pretrained_models 软链到 models/tts/gpt-sovits）
-├─ voices/                    克隆音色（含 avatars/ 头像）
-├─ logs/ exports/ dist/       日志 / 成片 / 安装包
+│  ├─ engine/                 engine-side diagnostics (test tone, benchmarks, weight probing)
+│  ├─ desktop/                UI-side probes (name/memory/interrupt/layout) + start.ps1
+│  ├─ check-models.mjs        resource self-check
+│  ├─ setup-resources.ps1     one-shot fetch of models / engines / runtime
+│  └─ fetch*.sh pdl.sh …      China-mirror download helpers
+├─ runtime/                   Python 3.11 (standalone, does not pollute the system)
+├─ models/                    llm / asr / tts weights
+├─ engines/GPT-SoVITS/        TTS source (pretrained_models symlinked to models/tts/gpt-sovits)
+├─ voices/                    cloned voices (with avatars/ portraits inside)
+├─ logs/ exports/ dist/       logs / renders / installers
 ├─ electron-builder.config.cjs
-└─ .idea/runConfigurations/   IDEA 运行配置（引擎 / 界面 / 打包）
+└─ .idea/runConfigurations/   IDEA run configurations (engine / UI / packaging)
 ```
 
-## 快速开始
+## Quick Start
 
 ```powershell
 cd E:\Game\Fairy
-npm install            # 首次（含 electron / electron-builder / node-llama-cpp）
-npm run check          # 资源自检
-npm run engine         # 终端 A：引擎服务（7801）
-npm start              # 终端 B：界面
+npm install            # first run (electron / electron-builder / node-llama-cpp)
+npm run check          # resource self-check
+npm run engine         # terminal A: engine service (7801)
+npm start              # terminal B: UI
 ```
 
-打包后**不需要**单独跑 `npm run engine` —— 主进程会自动用 Electron 内置 Node 拉起引擎。
+After packaging you do **not** need to run `npm run engine` separately — the main process automatically launches the engine with Electron's built-in Node.
 
-> **仓库里只有代码与文档**（约 1.4MB）。`models/` `engines/` `runtime/` `voices/` 因体积与版权原因不入库：
-> 模型用 `npm run setup` 拉取，音色按 `voices/<角色名>.wav` + `<角色名>.txt` 自己放回即可。
+> **The repository contains code and docs only** (~1.4MB). `models/` `engines/` `runtime/` `voices/` are not committed because of size and copyright:
+> fetch the models with `npm run setup`, and put the voices back yourself as `voices/<character name>.wav` + `<character name>.txt`.
 
-## 打包成 exe 安装包
+## Packaging into an EXE Installer
 
 ```powershell
-# 仅程序（约 380MB 安装包，目标机首次运行需补模型）
+# program only (~380MB installer, the target machine needs models on first run)
 npm run dist
 
-# 连模型一起（约 18GB，生成完整离线安装包，耗时很久）
+# with models (~18GB, a complete offline installer, takes a long time)
 npm run dist:full
 
-# 绿色版（免安装目录）
+# portable build (no install directory)
 npm run dist:dir
 ```
 
-产物：`dist\FairyHDD-1.0.0-x64.exe`（NSIS 安装器，可选安装目录、建桌面快捷方式）。
+Output: `dist\FairyHDD-1.0.0-x64.exe` (NSIS installer, install directory selectable, desktop shortcut created).
 
-| 模式 | 含什么 | 目标机需要 |
+| Mode | What it contains | What the target machine needs |
 | --- | --- | --- |
-| `dist` | 程序 + 引擎 + Python 运行时 | 模型（`npm run setup` 下载，约 3.5GB） |
-| `dist:full` | 全部（模型/引擎/音色） | 无（离线可用） |
+| `dist` | program + engine + Python runtime | models (`npm run setup` download, ~3.5GB) |
+| `dist:full` | everything (models / engines / voices) | nothing (works offline) |
 
-## 用 IntelliJ IDEA 打开
+## Opening in IntelliJ IDEA
 
-见 [`docs/IDEA.md`](docs/IDEA.md)。已内置 3 个运行配置：
+See [`docs/IDEA.md`](docs/IDEA.md). 3 run configurations are built in:
 
-| 配置 | 作用 |
+| Configuration | What it does |
 | --- | --- |
-| **Fairy 引擎服务 (7801)** | 直接跑 `engine/server.mjs` |
-| **Fairy 界面 (Electron)** | `npm run start` |
-| **Fairy 打包 EXE 安装包** | `npm run dist` |
+| **Fairy Engine Service (7801)** | runs `engine/server.mjs` directly |
+| **Fairy UI (Electron)** | `npm run start` |
+| **Fairy Package EXE Installer** | `npm run dist` |
 
-## 开机动画
+## Splash Animation
 
-启动时先弹一个无边框 H.D.D 面板：眼徽 + 三重脉冲环 + 扫描线 + 进度条 + 逐行引导文字
-（「初始化推理栈…」→「加载音色库 · 85 个…」→「连接本机引擎…」），
-至少 2.2 秒、等引擎就绪（最多 6 秒）后**淡出**再显示主窗口。
+At startup a frameless H.D.D panel pops up first: eye emblem + triple pulse rings + scanline + progress bar + line-by-line boot text
+("Initializing inference stack…" → "Loading voice library · 85 voices…" → "Connecting to the local engine…"),
+for at least 2.2 seconds, then waits for the engine to be ready (max 6 seconds) and **fades out** before showing the main window.
 
-| 需求 | 命令 |
+| Need | Command |
 | --- | --- |
-| 正常启动（带动画） | `npm start` |
-| 跳过动画 | `npm start -- --no-splash` |
-| 只截动画 | `npx electron . --shot-splash` → `logs/splash.png` |
+| Normal start (with the animation) | `npm start` |
+| Skip the animation | `npm start -- --no-splash` |
+| Capture the animation only | `npx electron . --shot-splash` → `logs/splash.png` |
 
-源文件：`desktop/splash.html`（纯 HTML/CSS，无依赖；`window.fadeOut()` 由主进程调用）。
+Source file: `desktop/splash.html` (pure HTML/CSS, no dependencies; `window.fadeOut()` is called by the main process).
 
-## 图标
+## Icon
 
-安装器与 App exe 都用 Fairy 眼徽（H.D.D 风格：深蓝圆角底 + 青色眼形 + 扫描线 + 外发光）。
+Both the installer and the app exe use the Fairy eye emblem (H.D.D style: dark blue rounded square + cyan eye shape + scanline + outer glow).
 
 ```
-build/icon.svg      源文件（矢量，改颜色/形状直接编辑）
-build/icon.ico      多尺寸 ICO（256/128/64/48/32/16）
-npm run icon        重新生成（Electron 渲染 → ffmpeg 缩放 → 打包 ICO）
+build/icon.svg      source file (vector; edit colors/shapes directly)
+build/icon.ico      multi-size ICO (256/128/64/48/32/16)
+npm run icon        regenerate (Electron render → ffmpeg resize → pack ICO)
 ```
 
-打包时通过 `afterPack` 用 rcedit 把图标写进 `Fairy HDD.exe`（`signAndEditExecutable: false`
-是为了绕过 winCodeSign 的符号链接权限问题，所以图标单独打）；NSIS 安装器图标由 `nsis.installerIcon` 指定。
+At packaging time `afterPack` writes the icon into `Fairy HDD.exe` with rcedit (`signAndEditExecutable: false`
+works around winCodeSign's symlink permission problem, which is why the icon is burned in separately); the NSIS installer icon is set by `nsis.installerIcon`.
 
-## 功能
+## Features
 
-- **信息模式**：会话列表 / 气泡 / 按住说话 / 音色库（85 个音色）/ 头像跟随音色 / 名字跟随音色
-- **通话模式**：能量 VAD 自动断句（静音 700ms 判定）、可打断（barge-in）、实时波形、双行字幕、通话计时
-- **语音与文字同步**：逐句流式合成，文字按音频进度**逐字**出现（不回退）
-- **音色**：GPT-SoVITS 零样本克隆 + 崩铁/绝区零微调权重热切换（LRU 缓存，重复切换 0–1ms）
-- **手机端**：扫码配对，手机浏览器可直接打字/按住说话
+- **Info mode**: session list / bubbles / hold-to-talk / voice library (85 voices) / avatar follows the voice / name follows the voice
+- **Call mode**: energy VAD auto segmentation (700ms of silence), barge-in, realtime waveform, two-line subtitles, call timer
+- **Speech and text in sync**: sentence-by-sentence streaming synthesis; text appears **word-by-word** following audio progress (never rewinds)
+- **Voice**: GPT-SoVITS zero-shot cloning + hot-swapping Honkai: Star Rail / Zenless Zone Zero fine-tuned weights (LRU cache, repeated switches 0–1ms)
+- **Mobile**: QR-code pairing; type or use hold-to-talk directly in a phone browser
 
-实测（RTX 3060 Laptop 6GB）：LLM 首字 45ms、听写 RTF 0.04、TTS 首句 ≈2.3s、通话首声 1.5–3s。
+Measured (RTX 3060 Laptop 6GB): LLM first token 45ms, dictation RTF 0.04, TTS first sentence ≈2.3s, call first sound 1.5–3s.
 
-## 文档
+## Documents
 
-- [`docs/IDEA.md`](docs/IDEA.md) —— IDEA 打开 / 运行 / 打包
-- [`docs/install-log.md`](docs/install-log.md) —— 安装实录、版本矩阵、踩坑与修复记录
-- [`docs/hardware-profile.md`](docs/hardware-profile.md) —— 硬件画像与选型依据
-- [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md) —— 开源致谢（Fairy-DSH 人设 Apache-2.0 署名）
-- [`README-desktop.md`](README-desktop.md) —— 界面侧早期说明（历史文档）
+- [`docs/IDEA.md`](docs/IDEA.md) — opening / running / packaging in IDEA
+- [`docs/install-log.md`](docs/install-log.md) — install log, version matrix, pitfalls and fixes
+- [`docs/hardware-profile.md`](docs/hardware-profile.md) — hardware profile and selection rationale
+- [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md) — open-source acknowledgements (Fairy-DSH persona, Apache-2.0 attribution)
+- [`README-desktop.md`](README-desktop.md) — early UI-side notes (historical document)
 
-## 已知限制
+Note: these detailed docs are currently in Chinese.
 
-- 通话模式是**半双工打断**（阈值判定），外放大音量建议戴耳机；未接 WebRTC AEC
-- 6GB 显存下 LLM + TTS 常驻约 4.3GB，同时只建议开一个前端
-- 安装包未签名（无证书），Windows 可能提示「未知发布者」
+## Known Limitations
 
-## 许可证
+- Call mode uses **half-duplex barge-in** (threshold based); use headphones when playing loudly through speakers; WebRTC AEC is not wired in
+- With 6GB of VRAM the LLM + TTS resident set is ~4.3GB, so only one front end is recommended at a time
+- The installer is unsigned (no certificate), so Windows may warn about an "unknown publisher"
 
-代码以 **Apache License 2.0** 发布，全文见 [`LICENSE`](LICENSE)，版权声明见 [`NOTICE`](NOTICE)。
+## License
 
-| 范围 | 许可 |
+The code is released under the **Apache License 2.0**; the full text is in [`LICENSE`](LICENSE), copyright notices are in [`NOTICE`](NOTICE).
+A non-normative Chinese reference translation is provided in [`LICENSE.zh-CN.md`](LICENSE.zh-CN.md) — where the two differ, the English text prevails.
+
+| Scope | License |
 | --- | --- |
-| 本仓库代码与文档 | Apache-2.0 |
-| `desktop/persona/` 人设资产（来自 Fairy-DSH） | Apache-2.0（Chengzhibense，见 `desktop/persona/NOTICE-Fairy-DSH.txt`） |
-| 「Fairy」「绝区零 / Zenless Zone Zero」等名称与角色形象 | 归 miHoYo / HoYoverse，**不在**本许可范围 |
+| Code and docs in this repository | Apache-2.0 |
+| `desktop/persona/` persona assets (from Fairy-DSH) | Apache-2.0 (Chengzhibense, see `desktop/persona/NOTICE-Fairy-DSH.txt`) |
+| Names such as "Fairy" and "Zenless Zone Zero" and character likenesses | owned by miHoYo / HoYoverse, **not** covered by this license |
 
-仓库不包含游戏原始素材、模型权重、推理运行时与音色参考音频；详见 [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md)。
+The repository does not include original game assets, model weights, inference runtimes or voice reference audio; see [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md).
