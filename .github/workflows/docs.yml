@@ -1,0 +1,46 @@
+name: docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.md"
+      - "**/*.md"
+      - "NOTICE"
+      - "LICENSE*"
+      - "docs/**"
+      - "scripts/check-docs.mjs"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    paths:
+      - "*.md"
+      - "**/*.md"
+      - "NOTICE"
+      - "LICENSE*"
+      - "docs/**"
+      - "scripts/check-docs.mjs"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: bilingual docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # scripts/check-docs.mjs has no dependencies: no npm install needed
+      - name: Check BOM, anchors, relative links, bilingual switch links
+        run: node scripts/check-docs.mjs

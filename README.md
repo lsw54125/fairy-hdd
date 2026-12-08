@@ -11,6 +11,7 @@ inference running on the local machine (LLM · dictation ASR · voice-cloning TT
 [![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?logo=windows&logoColor=white)](#known-limitations)
 [![Docs: 中 / EN](https://img.shields.io/badge/docs-%E4%B8%AD%20%2F%20EN-2ea44f)](docs/IDEA.md)
+[![docs](https://github.com/lsw54125/fairy-hdd/actions/workflows/docs.yml/badge.svg)](https://github.com/lsw54125/fairy-hdd/actions/workflows/docs.yml)
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
