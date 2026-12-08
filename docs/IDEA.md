@@ -1,84 +1,87 @@
-# 用 IntelliJ IDEA 打开 / 运行 / 打包
+# Open / Run / Package with IntelliJ IDEA
 
-## 文档索引
+**English** · [中文](IDEA.zh-CN.md)
 
-- [1. 打开项目](#1-打开项目)
-- [2. 装 Node.js 插件](#2-装-nodejs-插件)
-- [3. 首次安装依赖](#3-首次安装依赖)
-- [4. 三个运行配置（已内置）](#4-三个运行配置已内置)
-- [5. 打包安装包](#5-打包安装包)
-  - [如果打包报 `Cannot create symbolic link ... winCodeSign`](#如果打包报-cannot-create-symbolic-link--wincodesign)
-  - [安装包体积说明](#安装包体积说明)
-- [6. 调试小技巧](#6-调试小技巧)
-- [7. 常见问题](#7-常见问题)
+## Document Index
 
-## 1. 打开项目
+- [1. Open the project](#1-open-the-project)
+- [2. Install the Node.js plugin](#2-install-the-nodejs-plugin)
+- [3. First dependency install](#3-first-dependency-install)
+- [4. Three run configurations (built in)](#4-three-run-configurations-built-in)
+- [5. Build the installer](#5-build-the-installer)
+  - [If packaging fails with `Cannot create symbolic link ... winCodeSign`](#if-packaging-fails-with-cannot-create-symbolic-link--wincodesign)
+  - [Installer size notes](#installer-size-notes)
+- [6. Debugging tips](#6-debugging-tips)
+- [7. FAQ](#7-faq)
 
-`File → Open…` 选择 **`E:\Game\Fairy`**（项目根，含 `package.json`）。
+## 1. Open the project
 
-## 2. 装 Node.js 插件
+`File → Open…` and pick **`E:\Game\Fairy`** (the project root, which contains `package.json`).
 
-`Settings → Plugins → Marketplace` 搜 **Node.js**（IntelliJ IDEA Ultimate 自带；
-Community 版需安装，且部分 Node 功能受限 —— 建议 Ultimate 或直接用命令行 + IDEA 编辑）。
+## 2. Install the Node.js plugin
 
-装完后 `Settings → Languages & Frameworks → Node.js`：
+In `Settings → Plugins → Marketplace`, search for **Node.js** (bundled with IntelliJ IDEA Ultimate;
+the Community edition needs it installed, and some Node features are limited — prefer Ultimate, or
+just use the command line plus IDEA for editing).
 
-| 项 | 值 |
+Once installed, go to `Settings → Languages & Frameworks → Node.js`:
+
+| Item | Value |
 | --- | --- |
-| Node interpreter | `D:\software\nodejs\node.exe`（你机器上的位置） |
-| Package manager | `npm`（`D:\software\nodejs\npm.cmd`） |
+| Node interpreter | `D:\software\nodejs\node.exe` (the location on your machine) |
+| Package manager | `npm` (`D:\software\nodejs\npm.cmd`) |
 
-## 3. 首次安装依赖
+## 3. First dependency install
 
-IDEA 右侧 **npm** 工具窗 → 双击 `install`，或终端执行：
+In IDEA, open the **npm** tool window on the right → double-click `install`, or run in a terminal:
 
 ```powershell
 cd E:\Game\Fairy
 npm install
 ```
 
-## 4. 三个运行配置（已内置）
+## 4. Three run configurations (built in)
 
-右上角运行配置下拉里直接能选：
+They can be picked straight from the run configuration dropdown in the top right:
 
-| 配置名 | 做什么 | 什么时候用 |
+| Configuration | What it does | When to use it |
 | --- | --- | --- |
-| **Fairy 引擎服务 (7801)** | `node engine/server.mjs` | 想在 IDEA 里看引擎日志、断点时 |
-| **Fairy 界面 (Electron)** | `npm run start` | 日常启动界面（会自动拉起引擎，若引擎没跑） |
-| **Fairy 打包 EXE 安装包** | `npm run dist` | 出安装包 |
+| **Fairy 引擎服务 (7801)** | `node engine/server.mjs` | When you want engine logs or breakpoints inside IDEA |
+| **Fairy 界面 (Electron)** | `npm run start` | Everyday UI startup (it launches the engine automatically if it isn't running) |
+| **Fairy 打包 EXE 安装包** | `npm run dist` | To produce an installer |
 
-配置文件在 `.idea/runConfigurations/`，可直接改。
+The configuration files live in `.idea/runConfigurations/` and can be edited directly.
 
-> 只跑「Fairy 界面」也行 —— 主进程检测到 7801 没在跑，会自动用 Electron 内置 Node 拉起引擎，
-> 日志写到 `logs/engine.log`。
+> Running only "Fairy 界面" is fine too — when the main process sees that 7801 isn't up, it starts
+> the engine with Electron's bundled Node, and writes the log to `logs/engine.log`.
 
-## 5. 打包安装包
+## 5. Build the installer
 
 ```powershell
-# 命令行（推荐，IDEA 里点配置也行）
+# Command line (recommended; clicking the configuration in IDEA also works)
 $env:ELECTRON_BUILDER_BINARIES_MIRROR="https://npmmirror.com/mirrors/electron-builder-binaries/"
 $env:ELECTRON_MIRROR="https://npmmirror.com/mirrors/electron/"
-npm run dist          # 仅程序 ≈380MB
-npm run dist:full     # 连模型 ≈18GB
-npm run dist:dir      # 绿色免安装
+npm run dist          # app only ≈380MB
+npm run dist:full     # with models ≈18GB
+npm run dist:dir      # portable, no install
 ```
 
-产物在 `dist\`：
+Artifacts land in `dist\`:
 
 ```
-dist\FairyHDD-1.0.0-x64.exe        ← 双击安装
-dist\win-unpacked\                 ← 绿色版目录（可直接跑 Fairy HDD.exe）
+dist\FairyHDD-1.0.0-x64.exe        ← double-click to install
+dist\win-unpacked\                 ← portable directory (run Fairy HDD.exe directly)
 ```
 
-### 如果打包报 `Cannot create symbolic link ... winCodeSign`
+### If packaging fails with `Cannot create symbolic link ... winCodeSign`
 
-Windows 无开发者模式时，解压 `winCodeSign` 里的 macOS 符号链接会失败。两种解决：
+Without Windows Developer Mode, extracting the macOS symlinks inside `winCodeSign` fails. Two fixes:
 
 ```powershell
-# 方案 A（本项目已采用）：配置里关掉 rcedit/签名
+# Option A (already used in this project): turn off rcedit/signing in the config
 #   electron-builder.config.cjs → win.signAndEditExecutable: false
 
-# 方案 B：手动预解压（放到 electron-builder 缓存里）
+# Option B: pre-extract manually (into the electron-builder cache)
 $cache = "$env:LOCALAPPDATA\electron-builder\Cache\winCodeSign"
 Get-ChildItem $cache -Filter *.7z | ForEach-Object {
   $dir = Join-Path $cache $_.BaseName
@@ -88,33 +91,34 @@ Get-ChildItem $cache -Filter *.7z | ForEach-Object {
 }
 ```
 
-> 关掉签名后安装包**没有数字签名**，Windows 会提示「未知发布者」。
+> With signing disabled the installer has **no digital signature**, so Windows warns about an
+> unknown publisher ("未知发布者").
 
-### 安装包体积说明
+### Installer size notes
 
-| 目标 | 体积 | 说明 |
+| Target | Size | Notes |
 | --- | --- | --- |
-| `dist`（默认） | ≈380MB | 程序 + 引擎 + Python 运行时；目标机首次运行需 `npm run setup` 补模型 |
-| `dist:full` | ≈18GB | 含 LLM/ASR/TTS 权重 + 引擎源码 + 85 个音色；NSIS 打包需 30 分钟以上 |
-| `dist:dir` | ≈1GB | 绿色目录，可直接拷贝 |
+| `dist` (default) | ≈380MB | App + engine + Python runtime; the target machine needs `npm run setup` on first run to fetch models |
+| `dist:full` | ≈18GB | LLM/ASR/TTS weights + engine source + 85 voices; NSIS packaging takes 30+ minutes |
+| `dist:dir` | ≈1GB | Portable directory, can be copied directly |
 
-## 6. 调试小技巧
+## 6. Debugging tips
 
-| 需求 | 做法 |
+| Need | How |
 | --- | --- |
-| 看渲染进程控制台 | 启动加 `--dev`（`npm run dev`），自动开 DevTools |
-| 量布局 / 找溢出 | `npx electron . --shot --audit` → 打印 `AUDIT {...}` |
-| 量元素几何 | `npx electron . --shot --eval-file scripts/desktop/probe-geom.mjs` |
-| 跑界面探针 | `--eval-file scripts/desktop/probe-thread.js`（名字同步）/ `probe-name-memory.js`（换音色记忆） |
-| 引擎端到端测试 | `node scripts/desktop/test-interrupt.mjs`（连发两条）/ `test-oneturn.mjs` |
-| 引擎健康检查 | `npm run health` |
+| See the renderer console | Add `--dev` on start (`npm run dev`); DevTools opens automatically |
+| Measure layout / find overflow | `npx electron . --shot --audit` → prints `AUDIT {...}` |
+| Measure element geometry | `npx electron . --shot --eval-file scripts/desktop/probe-geom.mjs` |
+| Run the UI probes | `--eval-file scripts/desktop/probe-thread.js` (name sync) / `probe-name-memory.js` (voice-switch memory) |
+| Engine end-to-end tests | `node scripts/desktop/test-interrupt.mjs` (two messages back to back) / `test-oneturn.mjs` |
+| Engine health check | `npm run health` |
 
-## 7. 常见问题
+## 7. FAQ
 
-| 现象 | 原因 / 处理 |
+| Symptom | Cause / action |
 | --- | --- |
-| 界面显示「引擎断开」 | 7801 没起：`npm run engine`，或看 `logs/engine.log` |
-| 侧栏「语音合成 pending」 | TTS 首启约 20 秒（加载 GPT+SoVITS+BERT+hubert），稍等 |
-| 提示「资源不完整」 | 跑 `npm run setup` 补模型 |
-| 打包后图标是 Electron 默认 | 跑 `npm run icon` 生成 `build/icon.ico`，再 `npm run dist`（afterPack 会自动写入 exe） |
-| 打包后运行报 `Cannot find module 'ws'` | `engine/` 必须放在 `resources/`（asar 外），已在 `electron-builder.config.cjs` 配好 |
+| UI shows "引擎断开" (engine disconnected) | 7801 isn't up: `npm run engine`, or check `logs/engine.log` |
+| Sidebar shows "语音合成 pending" (speech synthesis pending) | TTS takes about 20 seconds on first start (loads GPT+SoVITS+BERT+hubert), just wait |
+| Message says "资源不完整" (resources incomplete) | Run `npm run setup` to fetch models |
+| Icon is the default Electron one after packaging | Run `npm run icon` to generate `build/icon.ico`, then `npm run dist` (afterPack writes it into the exe) |
+| Packaged app fails to run with `Cannot find module 'ws'` | `engine/` must sit in `resources/` (outside asar); already configured in `electron-builder.config.cjs` |

@@ -22,6 +22,12 @@ const files = [
   "NOTICE",
   "NOTICE.zh-CN.md",
   "LICENSE.zh-CN.md",
+  "docs/IDEA.md",
+  "docs/IDEA.zh-CN.md",
+  "docs/install-log.md",
+  "docs/install-log.zh-CN.md",
+  "docs/hardware-profile.md",
+  "docs/hardware-profile.zh-CN.md",
 ];
 
 let fail = 0;
@@ -51,10 +57,10 @@ for (const f of files) {
   });
   const badAnchor = [...raw.matchAll(/\]\(#([^)]+)\)/g)].map((m) => m[1]).filter((a) => !anchors.has(a));
 
-  // 3) 相对链接目标是否存在
+  // 3) 相对链接目标是否存在（相对于该文件所在目录）
   const badLink = [...raw.matchAll(/\]\(([^)#:][^)]*)\)/g)]
     .map((m) => m[1].split("#")[0])
-    .filter((p) => p && !/^https?:/.test(p) && !fs.existsSync(path.resolve(p)));
+    .filter((p) => p && !/^https?:/.test(p) && !fs.existsSync(path.resolve(path.dirname(f), p)));
 
   const tag = badAnchor.length || badLink.length ? "❌" : "✅";
   if (badAnchor.length || badLink.length) fail++;
@@ -65,10 +71,11 @@ for (const f of files) {
   );
 }
 
-// 4) 目录索引条目数与标题数一致性（两个 README）
-for (const f of ["README.md", "README.zh-CN.md"]) {
+// 4) 目录索引条目数与标题数一致性
+for (const f of files) {
   const lines = fs.readFileSync(f, "utf8").split(/\r?\n/);
-  const s = lines.findIndex((l) => /^## (Document Index|文档索引)$/.test(l));
+  const s = lines.findIndex((l) => /^## (Document Index|Document index|文档索引)$/.test(l));
+  if (s < 0) continue;
   let e = s + 1;
   while (e < lines.length && !/^## /.test(lines[e])) e++;
   const items = lines.slice(s, e).filter((l) => /^\s*- \[/.test(l)).length;
@@ -81,11 +88,16 @@ const pairs = [
   ["README-desktop.md", "README-desktop.zh-CN.md"],
   ["ACKNOWLEDGEMENTS.md", "ACKNOWLEDGEMENTS.zh-CN.md"],
   ["NOTICE", "NOTICE.zh-CN.md"],
+  ["docs/IDEA.md", "docs/IDEA.zh-CN.md"],
+  ["docs/install-log.md", "docs/install-log.zh-CN.md"],
+  ["docs/hardware-profile.md", "docs/hardware-profile.zh-CN.md"],
 ];
 for (const [en, zh] of pairs) {
   const a = fs.readFileSync(en, "utf8");
   const b = fs.readFileSync(zh, "utf8");
-  const ok = a.includes(zh) && b.includes(en);
+  const aLinks = a.includes(path.basename(zh));
+  const bLinks = b.includes(path.basename(en));
+  const ok = aLinks && bLinks;
   if (!ok) fail++;
   console.log(`${ok ? "✅" : "❌"} 切换链接 ${en} ⇄ ${zh}`);
 }

@@ -147,9 +147,9 @@ npm run icon        重新生成（Electron 渲染 → ffmpeg 缩放 → 打包 
 
 ## 文档
 
-- [`docs/IDEA.md`](docs/IDEA.md) —— IDEA 打开 / 运行 / 打包
-- [`docs/install-log.md`](docs/install-log.md) —— 安装实录、版本矩阵、踩坑与修复记录
-- [`docs/hardware-profile.md`](docs/hardware-profile.md) —— 硬件画像与选型依据
+- [`docs/IDEA.zh-CN.md`](docs/IDEA.zh-CN.md) —— IDEA 打开 / 运行 / 打包
+- [`docs/install-log.zh-CN.md`](docs/install-log.zh-CN.md) —— 安装实录、版本矩阵、踩坑与修复记录
+- [`docs/hardware-profile.zh-CN.md`](docs/hardware-profile.zh-CN.md) —— 硬件画像与选型依据
 - [`ACKNOWLEDGEMENTS.zh-CN.md`](ACKNOWLEDGEMENTS.zh-CN.md) —— 开源致谢（Fairy-DSH 人设 Apache-2.0 署名）
 - [`README-desktop.zh-CN.md`](README-desktop.zh-CN.md) —— 界面侧早期说明（历史文档）
 

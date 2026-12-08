@@ -23,7 +23,7 @@ The UI follows the H.D.D terminal style (deep blue / scanlines / breathing eye-e
 **Why no model reinstall**: the engine already lives in `E:\Game\Fairy` (17GB inference stack + 85 voices) and this repo only provides the UI.
 Changing voices, changing model tiers and word-by-word reveal all reuse the same service, so VRAM is never split between two apps.
 
-## Contents
+## Document Index
 
 - [Getting started](#getting-started)
 - [Two modes](#two-modes)

@@ -154,7 +154,7 @@ Measured (RTX 3060 Laptop 6GB): LLM first token 45ms, dictation RTF 0.04, TTS fi
 - [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md) — open-source acknowledgements (Fairy-DSH persona, Apache-2.0 attribution)
 - [`README-desktop.md`](README-desktop.md) — early UI-side notes (historical document)
 
-Note: these detailed docs are currently in Chinese.
+Each of these docs has a Chinese counterpart named `*.zh-CN.md`.
 
 ## Known Limitations
 
