@@ -6,7 +6,11 @@
 
 | 项目 | 用途 | 许可 |
 | --- | --- | --- |
-| **Fairy-DSH** — https://github.com/Chengzhibense/Fairy-DSH | Fairy 人设资产（`fairy_personality.json` / `fairy_speech_style.json` / `fairy_canon.json` / `fairy_world_view.json`）、H.D.D 终端视觉方向 | **Apache-2.0**，LICENSE 与 NOTICE 见 `desktop/persona/` |
+| **Fairy-DSH** — https://github.com/Chengzhibense/Fairy-DSH | Fairy 人设资产（`fairy_personality.json` / `fairy_speech_style.json` / `fairy_canon.json` / `fairy_world_view.json` / `fairy_anti_fanon.json` / `fairy_relationships.json`）、H.D.D 终端视觉方向 | **Apache-2.0**，LICENSE / NOTICE / TRADEMARKS / THIRD_PARTY_NOTICES 见 `desktop/persona/` |
+
+> 人设资产与上游 `main` @ `d639887`（2026-08-29）逐文件 sha256 校验一致后原样引入。
+> 其中 `fairy_relationships.json` 只入库、**未**接入 `buildPersona()`：它的 `owner` 标签含「主人」，与本项目
+> 「一律称呼对方为绳匠」的规则冲突。
 | **AssassinVIX/fairy-zzz-plugin** — https://github.com/AssassinVIX/fairy-zzz-plugin | H.D.D 主题的早期实现（视觉参考） | MIT |
 | **SkyWingDN/dsh-fairy-zzz** — https://github.com/SkyWingDN/dsh-fairy-zzz | 上述两者的整合优化版（视觉参考） | 见仓库 |
 

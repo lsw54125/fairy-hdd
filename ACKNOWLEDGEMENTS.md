@@ -6,7 +6,11 @@
 
 | Project | Purpose | Licence |
 | --- | --- | --- |
-| **Fairy-DSH** — https://github.com/Chengzhibense/Fairy-DSH | Fairy persona assets (`fairy_personality.json` / `fairy_speech_style.json` / `fairy_canon.json` / `fairy_world_view.json`), H.D.D terminal visual direction | **Apache-2.0**, see `desktop/persona/` for LICENSE and NOTICE |
+| **Fairy-DSH** — https://github.com/Chengzhibense/Fairy-DSH | Fairy persona assets (`fairy_personality.json` / `fairy_speech_style.json` / `fairy_canon.json` / `fairy_world_view.json` / `fairy_anti_fanon.json` / `fairy_relationships.json`), H.D.D terminal visual direction | **Apache-2.0**, see `desktop/persona/` for LICENSE, NOTICE, TRADEMARKS and THIRD_PARTY_NOTICES |
+
+> Persona assets are synced verbatim from upstream `main` @ `d639887` (2026-08-29) and verified file-by-file with sha256.
+> `fairy_relationships.json` is shipped as-is but **not** wired into `buildPersona()`: its `owner` labels include「主人」,
+> which contradicts this project's rule that Fairy always addresses the user as「绳匠」.
 | **AssassinVIX/fairy-zzz-plugin** — https://github.com/AssassinVIX/fairy-zzz-plugin | Early implementation of the H.D.D theme (visual reference) | MIT |
 | **SkyWingDN/dsh-fairy-zzz** — https://github.com/SkyWingDN/dsh-fairy-zzz | Integrated and optimised version of the two above (visual reference) | see the repository |
 
